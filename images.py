@@ -684,7 +684,7 @@ def make_reel(page, card, png_path, out_mp4, rows):
 PUBLISHED_FOLDER = "Reels Autoposter - Published"
 
 
-def save_published(page, mp4, card, caption, video_id, rnote, strict=False):
+def save_published(page, mp4, card, caption, video_id, rnote, strict=False, extra=None):
     """Keeps a copy of every original Reel we published (mp4 + .json sidecar) in the Drive folder
     "Reels Autoposter - Published" so other platforms (YouTube, Instagram, ...) can reuse it.
     Bought 'pack' Reels never come through here. Never raises, unless strict (YouTube-only pages, where this
@@ -712,6 +712,7 @@ def save_published(page, mp4, card, caption, video_id, rnote, strict=False):
             "fb_video_id": "" if page.get("youtube_only") else video_id,
             "youtube_only": bool(page.get("youtube_only")),
         }
+        meta.update(extra or {})  # hook tests: hook_test_id, hook_variant, hook_style
         side = Path(f"/tmp/{stem}.json")
         side.write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
         upload_render(drive, mp4, stem + ".mp4", folder)
@@ -723,6 +724,34 @@ def save_published(page, mp4, card, caption, video_id, rnote, strict=False):
         if strict:
             raise
         return "; save FAILED"
+
+
+def post_hook_variant(page, cfg, ws, mine, label, now, page_id, token):
+    """Posts a queued hook-test variant in this slot. True when one was posted (the slot is then done)."""
+    import hooktest
+    if not hooktest.enabled(page):
+        return False
+    found = hooktest.next_due(ws.spreadsheet, page, label, now)
+    if not found:
+        return False
+    hws, row = found
+    vid, state, mp4 = hooktest.post_queued(ws.spreadsheet, page, cfg, hws, row, label, page_id, token)
+    first = next((r for r in hooktest._rows(hws) if r["test_id"] == row["test_id"] and r["variant"] == "A"), {})
+    src = next((r for r in mine if str(r.get("fb_post_id")) == str(first.get("fb_post_id"))), {})
+    note = (f"hooktest:{row['test_id']} {row['variant']} hook:{row['style']}; reel-only {state} "
+            f"(hook test variant of {first.get('fb_post_id', '?')})")
+    try:
+        hooktest.copy_sidecar(first.get("fb_post_id"), mp4, vid, {
+            "hook_test_id": row["test_id"], "hook_variant": row["variant"], "hook_style": row["style"]})
+        note += "; saved"
+    except Exception as exc:
+        log(f"[{page['key']}] could not save published copy of hook variant: {str(exc)[:150]}")
+        note += "; save FAILED"
+    ws.append_row([page["key"], label, utcnow().isoformat(timespec="seconds"), src.get("type", ""),
+                   src.get("topic", row["topic"]), src.get("headline", row["hook"]), vid, note],
+                  value_input_option="RAW")
+    log(f"[{page['key']}] {label}: posted hook test variant {row['variant']} ({row['style']}: {row['hook']}) {vid}")
+    return True
 
 
 def with_preview_overrides(page):
@@ -758,6 +787,12 @@ def process(page, cfg, ws, rows, now, force=False, preview=False):
         if not due:
             return
         label = due[0]
+    if not preview and not yt_only and not force:
+        try:  # a hook-test variant waiting for this slot is posted instead of a new Reel (no extra Gemini cost)
+            if post_hook_variant(page, cfg, ws, mine, label, now, page_id, token):
+                return
+        except Exception as exc:
+            log(f"[{page['key']}] hook test variant not posted ({str(exc)[:160]}); making a new Reel instead")
     recent = [r["topic"] for r in mine if r.get("topic")]
     # about 1 in 3 posts builds on this week's trend research (each trend used once per page)
     import random
@@ -818,7 +853,14 @@ def process(page, cfg, ws, rows, now, force=False, preview=False):
             log(f"[{page['key']}] preview card: {link}")
             if page["image"].get("reel_days"):
                 mp4 = Path(f"preview_{page['key']}.mp4")
+                import hooktest
+                if hooktest.enabled(page) and not card.get("_part"):
+                    page = dict(page, _hook_test=True, _hook_first=hooktest.STYLE_NAMES[0])
                 rmsg, rnote = make_reel(page, card, out, mp4, rows)
+                for v in (card.get("_hook_variants") or [])[1:]:  # hook test preview: the other openings too
+                    _, vlink = upload_render(drive, Path(v["mp4"]), f"preview_{page['key']}_hook_{v['style']}_"
+                                             f"{utcnow():%Y%m%d_%H%M}.mp4", render_folder_id(drive))
+                    log(f"[{page['key']}] preview hook variant {v['style']} ({v['hook']}): {vlink}")
                 log(f"[{page['key']}] preview reel type: {rnote}; caption: {(rmsg or '')[:200]}")
                 try:
                     import explainer
@@ -851,7 +893,11 @@ def process(page, cfg, ws, rows, now, force=False, preview=False):
             # Reels-only mode: the slot's post is the explainer Reel; the photo card is only a fallback
             try:
                 from autopost import publish_reel
+                import hooktest
                 mp4 = Path(f"/tmp/reel_{page['key']}.mp4")
+                testing = hooktest.enabled(page) and not card.get("_part")  # two-part series: no hook test
+                if testing:
+                    page = dict(page, _hook_test=True, _hook_first=hooktest.first_style(ws.spreadsheet, page))
                 rmsg, rnote = make_reel(page, card, out, mp4, rows)
                 if rmsg and card.get("_series") and not rmsg.startswith(card["_series"]):
                     rmsg = f"{card['_series']}: {rmsg}"
@@ -859,7 +905,17 @@ def process(page, cfg, ws, rows, now, force=False, preview=False):
                 vid, state = publish_reel(page_id, token, mp4, rmsg or message, cfg["graph_api_version"])
                 post_id = vid
                 note = f"text {card['model']}; reel-only {state} ({rnote})"
-                note += save_published(page, mp4, card, rmsg or message, vid, rnote)
+                extra = None
+                variants = card.get("_hook_variants") or []
+                if testing and len(variants) > 1 and rnote.startswith("explainer"):
+                    try:
+                        tid, letter = hooktest.queue(ws.spreadsheet, page, card, variants, variants[0]["style"],
+                                                     vid, label, rmsg or message, float(variants[0]["secs"]))
+                        extra = {"hook_test_id": tid, "hook_variant": letter, "hook_style": variants[0]["style"]}
+                        note += f"; hooktest:{tid} {letter}"
+                    except Exception as hexc:
+                        log(f"[{page['key']}] hook test not queued: {str(hexc)[:160]}")
+                note += save_published(page, mp4, card, rmsg or message, vid, rnote, extra=extra)
                 log(f"[{page['key']}] {label}: posted reel {vid} ({state}) '{card['headline']}'")
             except Exception as rexc:
                 note = f"reel-only FAILED {str(rexc)[:150]}; "

@@ -299,6 +299,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
+    if os.environ.get("GOOGLE_REFRESH_TOKEN", "").strip():
+        try:  # hook tests: 24h numbers for each variant + winners (every runner loop; a few API reads)
+            import hooktest
+            from common import google_creds, open_sheet
+            cfg = load_config()
+            if any((p.get("image") or {}).get("hook_test") for p in cfg.get("pages", []) + cfg.get("image_pages", [])):
+                hooktest.measure(cfg, open_sheet(google_creds()))
+        except Exception as exc:
+            log(f"hook tests: measure failed ({str(exc)[:160]})")
     if not args.force and utcnow().hour < 3:  # once a day, from 03:00 UTC on (refresh() skips if already done today)
         return
     if not os.environ.get("GOOGLE_REFRESH_TOKEN", "").strip():

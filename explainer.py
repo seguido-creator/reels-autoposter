@@ -136,7 +136,7 @@ def pick_hook(page, data, card):
     if not opts:
         return data
     best = 0
-    if len(opts) > 1:
+    if len(opts) > 1 and not page.get("_hook_test"):
         lines = "\n".join(f"{i + 1}. [{o.get('style', '')}] on-screen: {o['hook']} | spoken: {o['intro_vo']}"
                           for i, o in enumerate(opts))
         try:
@@ -147,6 +147,11 @@ def pick_hook(page, data, card):
             best = max(0, min(len(opts) - 1, int(json.loads(resp.text or "{}").get("pick", 1)) - 1))
         except Exception as exc:
             log(f"[{page['key']}] hook judge skipped ({str(exc)[:80]})")
+    if page.get("_hook_test") and page.get("_hook_first"):
+        # hook test: no judge; post the style whose turn it is first (the others are posted later)
+        want = page["_hook_first"]
+        best = next((i for i, h in enumerate(opts)
+                     if str(h.get("style", "")).lower().replace(" ", "_").replace("-", "_") == want), 0)
     o = opts[best]
     data["hook"] = str(o["hook"]).strip()
     data["hook_style"] = re.sub(r"[^a-z_]", "", str(o.get("style", "")).lower().replace(" ", "_").replace("-", "_")) or "other"
@@ -214,7 +219,8 @@ def write_script(page, card):
                            language=page["image"].get("language") or page["language"],
                            headline=card["headline"], details=details or "-",
                            format_rules=LIST_RULES.format(n=n) if as_list else STORY_RULES,
-                           hook_rules=HOOK_RULES,
+                           hook_rules=HOOK_RULES + (__import__("hooktest").prompt_rules()
+                                                    if page.get("_hook_test") else ""),
                            scene_count=f"{n + 2} (1 intro scene, {n} numbered scenes, 1 closing scene)" if as_list
                            else "4 to 6",
                            num_field='"num": the point number (1..%d) for numbered scenes, 0 for intro/closing,\n    ' % n
@@ -1075,6 +1081,8 @@ def make(page, card, out_path, used_ids=()):
         page, board, fallback, clips = as_board(page, script), True, True, []
         secs = render(page, script, clips, out_path)
         qa = video_qa(page, out_path, script, card)
+    if page.get("_hook_test"):
+        card["_hook_variants"] = render_variants(page, script, clips, out_path, secs, card)
     tags = script.get("hashtags") or []
     if isinstance(tags, str):
         tags = tags.split()
@@ -1091,6 +1099,45 @@ def make(page, card, out_path, used_ids=()):
     log(f"[{page['key']}] explainer scenes: " + " | ".join(
         f"{sc['search']} -> {ref(c)} ({c.get('tags', '')[:40]})" for sc, c in zip(script["scenes"], clips)))
     return secs, message, [ref(c) for c in clips] + [f"hook:{script.get('hook_style', 'other')}", f"qa:{qa}"]
+
+
+def render_variants(page, script, clips, out_path, secs, card):
+    """Hook test: the same Reel with the other two openings. Same clips, same scenes 2..n, same caption; only the
+    on-screen hook and the first spoken line change. A variant that fails its fact-check, QA or render is dropped.
+    Returns [{style, hook, intro_vo, mp4, secs}] with the already rendered first variant first."""
+    import copy
+    import hooktest
+    opts = hooktest.variants_from(script)
+    first = str(script.get("hook_style", ""))
+    prefix = ""
+    m = re.match(r"(Part \d+: )", str(script.get("hook", "")))
+    if m:
+        prefix = m.group(1)
+    out = [{"style": first, "hook": str(script["hook"]), "intro_vo": str(script["scenes"][0]["vo"]),
+            "mp4": str(out_path), "secs": secs}]
+    for v in opts:
+        if v["style"] == first:
+            continue
+        try:
+            if page["image"].get("fact_check"):
+                import factcheck
+                res = factcheck.check(page, v["hook"] + "\n" + v["intro_vo"],
+                                      [str(card.get("topic", "")), str(card.get("headline", ""))])
+                if res.get("verdict") != "pass":
+                    log(f"[{page['key']}] hook variant {v['style']} dropped by fact-check: {res.get('issues')}")
+                    continue
+            sc = copy.deepcopy({k: val for k, val in script.items() if k != "_word_times"})
+            sc["hook"] = prefix + v["hook"] if prefix and not v["hook"].startswith("Part") else v["hook"]
+            sc["scenes"][0]["vo"] = v["intro_vo"]
+            sc["hook_style"] = v["style"]
+            mp4 = Path(str(out_path)).with_name(Path(str(out_path)).stem + f"_{v['style']}.mp4")
+            vsecs = render(page, sc, clips, mp4)
+            video_qa(page, mp4, sc, card)
+            out.append(dict(v, hook=sc["hook"], mp4=str(mp4), secs=vsecs))
+        except Exception as exc:
+            log(f"[{page['key']}] hook variant {v['style']} dropped: {str(exc)[:160]}")
+    log(f"[{page['key']}] hook test variants ready: " + ", ".join(f"{v['style']}: {v['hook']}" for v in out))
+    return out
 
 
 QA_PROMPT = """You are the final quality checker for a short faceless Reel on the Facebook Page "{brand}"

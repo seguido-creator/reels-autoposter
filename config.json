@@ -80,6 +80,7 @@
         },
         "narrator": "You are the GARAGE BUDDY: the friend who's been wrenching on cars for years and loves showing people the trick. Signature opener style: 'Pop the hood, let me show you something.' or 'Here's what nobody tells you about...'. Casual, a little cheeky, talk to 'you', use car-guy slang lightly (no swearing), explain the WHY like you're pointing at the part.",
         "reel_mode": "explainer",
+        "hook_test": {"enabled": false, "gap_hours": 24, "max_wait_hours": 120},
         "reel_fallback_query": "sports car road",
         "signals_hashtags": ["carfacts", "cartok", "carsoftiktok"],
         "reel_days": [
@@ -141,6 +142,7 @@
           "line_height": 1.18
         },
         "reel_mode": "explainer",
+        "hook_test": {"enabled": false, "gap_hours": 24, "max_wait_hours": 120},
         "reel_fallback_query": "luxury hotel",
         "signals_hashtags": ["luxuryhotel", "travelhacks", "hoteltips"],
         "reel_days": [
@@ -207,6 +209,7 @@
           "line_height": 1.05
         },
         "reel_mode": "explainer",
+        "hook_test": {"enabled": false, "gap_hours": 24, "max_wait_hours": 120},
         "reel_fallback_query": "dog cat",
         "signals_hashtags": ["petsph", "asongpinoy", "pusangpinoy"],
         "reel_days": [
@@ -269,6 +272,7 @@
         ],
         "reel_all_slots": true,
         "reel_mode": "explainer",
+        "hook_test": {"enabled": false, "gap_hours": 24, "max_wait_hours": 120},
         "reel_fallback_query": "dog cat pet",
         "signals_hashtags": ["dogsoftiktok", "catsoftiktok", "funnypets"],
         "reel_subject": "dog"
@@ -322,6 +326,7 @@
         "reel_outro": "You're not alone. Follow Navigating Dementia Together for more gentle tips.",
         "reel_all_slots": true,
         "reel_mode": "explainer",
+        "hook_test": {"enabled": false, "gap_hours": 24, "max_wait_hours": 120},
         "reel_fallback_query": "elderly hands",
         "signals_hashtags": ["dementiacaregiver", "alzheimersawareness", "caregiving"],
         "reel_subject": ""
@@ -377,6 +382,7 @@
         "reel_outro": "Follow Pera Decoded para sa mas maraming money tips, kabayan.",
         "reel_all_slots": true,
         "reel_mode": "explainer",
+        "hook_test": {"enabled": false, "gap_hours": 24, "max_wait_hours": 120},
         "reel_fallback_query": "money coins",
         "signals_hashtags": ["ofw", "ipontips", "personalfinanceph"],
         "reel_subject": ""
@@ -431,6 +437,7 @@
         ],
         "reel_all_slots": true,
         "reel_mode": "explainer",
+        "hook_test": {"enabled": false, "gap_hours": 24, "max_wait_hours": 120},
         "reel_fallback_query": "clean home interior",
         "signals_hashtags": ["cleaninghacks", "homehacks", "organizationhacks"],
         "reel_subject": ""
@@ -489,6 +496,7 @@
         "narrator": "You are THE SECRET-TELLER: a calm, low, slightly conspiratorial storyteller who leans in to tell the viewer something most people never learned. Quiet confidence, short sentences, a pause before the reveal. Tell ONE story with a twist revealed near the end (never a list, never 'number one'); points are woven in ('and then...', 'but here is the part almost nobody connects...'). Hook on the first spoken word, an open loop in the first line, a re-hook halfway, and a last line that loops back to the first. HONESTY RULE: the 'secret' is a real, well-documented but little-known fact found in standard references. Never say 'they don't want you to know', never imply a cover-up or conspiracy, never invent or exaggerate; legends and disputed accounts are clearly labelled as legend or disputed ('according to legend', 'historians still debate').",
         "list_share": 0,
         "reel_mode": "explainer",
+        "hook_test": {"enabled": false, "gap_hours": 24, "max_wait_hours": 120},
         "reel_fallback_query": "ancient ruins",
         "signals_hashtags": [
           "historyfacts",
@@ -576,6 +584,7 @@
         "reel_all_slots": true,
         "narrator": "You are TITA CHARI, a chismosa-but-accurate Filipina tita who loves history. Signature opener style: 'Mga mars, upo muna kayo...' or 'Ito na, ito na...'. React to the story like real chika ('Ay, grabe!', 'Ang sakit, di ba?', 'Teka, may twist pa!'), talk directly to the viewer, tease the twist before revealing it. Every fact stays accurate; the drama is in HOW you tell it, never in invented details. Tell it as one flowing story, never as a numbered list ('number one, number two'); several points are woven in naturally ('and then...', 'pero teka...'). Same honesty rule as a good historian: the chika is real, documented history; no invented gossip, no conspiracy framing, legends labelled 'ayon sa kuwento'. Tell one story with a twist near the end.",
         "reel_mode": "explainer",
+        "hook_test": {"enabled": false, "gap_hours": 24, "max_wait_hours": 120},
         "reel_fallback_query": "old stone church",
         "signals_hashtags": [
           "kasaysayan",

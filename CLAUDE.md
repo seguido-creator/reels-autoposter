@@ -33,6 +33,12 @@ Automated faceless Reels for the owner's Facebook Pages, run by GitHub Actions w
 5. Captions and scene cuts follow the real speech (faster-whisper word timing, falls back to an estimate).
 6. Remotion renders overlays; hook text is visible from frame 0.
 7. Gemini video QA watches the result; "block" -> safer photo Reel instead.
+8. Hook test (hooktest.py, per page image.hook_test.enabled, OFF until the owner picks pages): 3 openings
+   (question, shocking_fact, nobody_tells_you), same clips/scenes 2..n/caption; variant 1 posts in its slot, the
+   others post at later slots of the same local time, at least 24 h apart (no new Reel in those slots). analytics.py
+   records views (blue_reels_play_count) and 3 s retention (post_video_retention_graph) at 24 h in tab HookTests and
+   marks the winner (views x 3 s retention). Sidecars carry hook_test_id/hook_variant; shorts-crossposter sends
+   only the winner on. Two-part series are not hook-tested.
 
 ## Standing rules
 - Free or practical first; paid tools/boosts only with the owner's approval and the exact cost shown.
@@ -68,3 +74,4 @@ Automated faceless Reels for the owner's Facebook Pages, run by GitHub Actions w
 - 2026-11-19: Owner: test Chika ng Kasaysayan 1 Reel/day for 2 weeks (keep or park after, by data). Preview showed a reused Korean street clip for Manila, so KAS uses board_fallback + board_min_misses=2 (2+ scenes without a fitting clip -> animated board look). Estimated extra Gemini cost about US$3/month.
 - 2026-11-17: Owner: confirm and verify ALL information written in Byahe Reels/captions. Full audit done (two sources each; disagreements removed). Fixed on-screen text in reels 013, 021, 025, 040, 047, 049 (new *_fx files, thumb kept) and the same captions in long-forms 008, 019, 027, 043, 051 via byahe_cut.py patch (frame overlay, *_fx). Posted #6 still shows the disputed '270,000 tonelada' (cannot edit a posted video).
 - 2026-11-28: Chika ng Kasaysayan Page created in the owner's Chrome at his request (profile ID 61597239260790; Graph Page ID differs, in secret FB_PAGE_ID_KAS). Owner added FB_PAGE_ID_KAS / FB_TOKEN_KAS; setup check passed. KAS slot 18:30 PH switched on for the 2-week test (review around 2026-12-12).
+- 2026-12-24: Owner asked for hook testing (3 openings per Reel, 24 h apart, 24 h views + 3 s retention in the Sheet, winner only to YouTube/Instagram Trial Reel/TikTok, free tools only). Built (hooktest.py; crossposter hooktest.py, Instagram trial_params, TikTok kit/API). Shipped switched off on every page until the owner picks the pilot pages.
