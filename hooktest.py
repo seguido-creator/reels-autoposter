@@ -46,7 +46,15 @@ def settings(page):
     hs = (page.get("image") or {}).get("hook_test") or {}
     return {"enabled": bool(hs.get("enabled")) and not page.get("youtube_only"),
             "gap_hours": float(hs.get("gap_hours") or 24),
-            "max_wait_hours": float(hs.get("max_wait_hours") or 120)}
+            "max_wait_hours": float(hs.get("max_wait_hours") or 120),
+            "slots": [str(x) for x in hs.get("slots") or []]}
+
+
+def starts_test(page, label):
+    """A new Reel in this slot gets a hook test: page switched on, and the slot is one of hook_test.slots
+    (empty = every slot). Other slots keep making fresh Reels."""
+    st = settings(page)
+    return st["enabled"] and (not st["slots"] or slot_time(label) in st["slots"])
 
 
 def enabled(page):

@@ -496,7 +496,7 @@
         "narrator": "You are THE SECRET-TELLER: a calm, low, slightly conspiratorial storyteller who leans in to tell the viewer something most people never learned. Quiet confidence, short sentences, a pause before the reveal. Tell ONE story with a twist revealed near the end (never a list, never 'number one'); points are woven in ('and then...', 'but here is the part almost nobody connects...'). Hook on the first spoken word, an open loop in the first line, a re-hook halfway, and a last line that loops back to the first. HONESTY RULE: the 'secret' is a real, well-documented but little-known fact found in standard references. Never say 'they don't want you to know', never imply a cover-up or conspiracy, never invent or exaggerate; legends and disputed accounts are clearly labelled as legend or disputed ('according to legend', 'historians still debate').",
         "list_share": 0,
         "reel_mode": "explainer",
-        "hook_test": {"enabled": false, "gap_hours": 24, "max_wait_hours": 120},
+        "hook_test": {"enabled": true, "slots": ["19:00"], "gap_hours": 24, "max_wait_hours": 120},
         "reel_fallback_query": "ancient ruins",
         "signals_hashtags": [
           "historyfacts",
