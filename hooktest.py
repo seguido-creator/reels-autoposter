@@ -35,9 +35,10 @@ FOLDER = "Reels Autoposter - Hook tests"
 STYLES = [
     ("question", "a direct question the viewer instantly wants answered (\"Why does X...?\", \"Did you know...?\")"),
     ("shocking_fact", "one verified, genuinely surprising fact or number up front (true and checkable, never "
-                      "exaggerated; use only facts that are in this Reel)"),
-    ("nobody_tells_you", "a \"nobody tells you this about X\" / \"what no one mentions about X\" opening that "
-                         "promises a little-known point the video really delivers"),
+                      "exaggerated, no \"first ever\" claims unless certain; use only facts that are in this Reel)"),
+    ("nobody_tells_you", "a \"what nobody tells you about X\" style opening that promises a little-known point the "
+                         "video really delivers; word it honestly (e.g. \"Most people never learn this about X\", "
+                         "\"Your history class skipped this about X\"), never claim that literally no one knows it"),
 ]
 STYLE_NAMES = [s for s, _ in STYLES]
 

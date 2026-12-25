@@ -1121,7 +1121,9 @@ def render_variants(page, script, clips, out_path, secs, card):
         try:
             if page["image"].get("fact_check"):
                 import factcheck
-                res = factcheck.check(page, v["hook"] + "\n" + v["intro_vo"],
+                res = factcheck.check(page, "Opening of a short history video (style: " + v["style"].replace("_", " ")
+                                      + "; judge only its factual claims, not the rhetorical framing such as "
+                                      "'most people never learn this'):\n" + v["hook"] + "\n" + v["intro_vo"],
                                       [str(card.get("topic", "")), str(card.get("headline", ""))])
                 if res.get("verdict") != "pass":
                     log(f"[{page['key']}] hook variant {v['style']} dropped by fact-check: {res.get('issues')}")
