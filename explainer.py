@@ -1047,8 +1047,24 @@ def follow_up(page, script, card):
 
 def make(page, card, out_path, used_ids=()):
     """Script -> clips -> video. Returns (seconds, caption_message, [clip ids])."""
-    script = write_script(page, card)
-    if page["image"].get("fact_check"):
+    if card.get("_script"):  # pre-written episode: used word for word; a failed check holds it (no rewrite)
+        import copy
+        script = copy.deepcopy(card["_script"])
+        if page["image"].get("look") == "board" and not all(_card_ok(sc) for sc in script["scenes"]):
+            raise RuntimeError("scripted episode: a scene has no usable board card")
+        if page["image"].get("fact_check"):
+            import factcheck
+            text = (str(script["hook"]) + "\n" + " ".join(str(s["vo"]) for s in script["scenes"]) + "\n"
+                    + str(script.get("caption", "")))
+            ctx = page["image"].get("fact_check_context") or ""
+            res = factcheck.check(page, (ctx + "\n" if ctx else "") + text,
+                                  [str(card.get("topic", "")), str(card.get("headline", ""))])
+            if res["verdict"] != "pass":
+                raise RuntimeError("fact-check " + res["verdict"] + ": " + "; ".join(map(str, res.get("issues") or []))[:300])
+            card["_fc"] = "fact-check pass"
+    else:
+        script = write_script(page, card)
+    if page["image"].get("fact_check") and not card.get("_script"):
         import factcheck
         res = factcheck.check_script(page, script, card)
         if res is not True:

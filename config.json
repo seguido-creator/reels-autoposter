@@ -345,7 +345,11 @@
       "audience": "Filipinos at home and OFWs abroad (UAE, Saudi, Qatar, Singapore, Hong Kong...) who want to save, budget, avoid scams and start investing.",
       "language": "Natural Taglish (mix of Tagalog and English) the way Filipinos actually talk and post on Facebook, like a friendly kabayan. Light, warm, relatable; keep money terms and numbers clear.",
       "image": {
-        "slots": [],
+        "slots": ["21:00"],
+        "scripted": "series/ofw_money.json",
+        "look": "board",
+        "fact_check": true,
+        "fact_check_context": "Context for the checker: currency conversions use mid-market rates checked on 26 Dec 2026 (1 AED = about PHP 17.45, 1 USD = about PHP 64.1); a conversion within 1.5% of these is correct. Lines starting 'Halimbawa' are illustrations, not claims. Ideas credited to David Bach come from The Automatic Millionaire and his interviews: pay yourself first, keep the first hour of each day's income (about 12.5% of an 8-hour day), make it automatic, the Latte Factor, an emergency fund of at least three months of expenses. Other tips in the text are the page's own general suggestions.",
         "footer": "Money smarts for Filipinos & OFWs.",
         "angle": "PERSONAL FINANCE FOR FILIPINOS & OFWs: budgeting, emergency funds, saving habits, avoiding debt traps and scams, how common investments work in general (e.g. what an index fund, Pag-IBIG MP2 or a time deposit is). General education only: never recommend a specific stock, coin, company or product, never promise returns, never quote current rates or prices.",
         "types": [

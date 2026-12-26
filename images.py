@@ -769,6 +769,41 @@ def with_preview_overrides(page):
     return out
 
 
+def scripted_series(page):
+    """Pre-written episode series for a page (image.scripted = path to a JSON file, e.g. series/ofw_money.json).
+    While it is set, the page's slots post ONLY these episodes, in order, from start_date; no AI-written Reels."""
+    path = page["image"].get("scripted")
+    if not path:
+        return None
+    with open(ROOT / path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def next_episode(series, mine, now):
+    """The first episode not yet posted (posted = a log row with 'ep:<tag> <n>' and a post id, slot not failed).
+    None before start_date or when the series is done."""
+    tag = re.sub(r"[^a-z0-9]+", "_", series["name"].lower()).strip("_")
+    done = set()
+    for r in mine:
+        m = re.search(rf"ep:{tag} (\d+)", str(r.get("note", "")))
+        if m and r.get("fb_post_id") and "failed" not in str(r.get("slot", "")):
+            done.add(int(m.group(1)))
+    if series.get("start_date") and now.date() < dt.date.fromisoformat(series["start_date"]):
+        return None, tag
+    return next((e for e in series["episodes"] if e["n"] not in done), None), tag
+
+
+def scripted_card(page, series, ep):
+    """A card + finished script from a pre-written episode (the script is used as written, no Gemini rewrite)."""
+    n_all = len(series["episodes"])
+    script = {"hook": ep["hook"], "hook_style": "scripted", "scenes": [dict(s) for s in ep["scenes"]],
+              "caption": ep["caption"], "hashtags": ep["hashtags"], "total": 0, "timeline": []}
+    return {"type": "tips", "topic": ep["topic"], "headline": ep["hook"], "body": ep["headline"],
+            "bullets": [str((s.get("card") or {}).get("title", "")) for s in ep["scenes"][1:4]],
+            "caption": ep["caption"], "hashtags": ep["hashtags"], "model": "scripted",
+            "_series": f"{series['name']} Ep {ep['n']}/{n_all}", "_script": script}
+
+
 def process(page, cfg, ws, rows, now, force=False, preview=False):
     if preview:
         page = with_preview_overrides(page)
@@ -787,6 +822,13 @@ def process(page, cfg, ws, rows, now, force=False, preview=False):
         if not due:
             return
         label = due[0]
+    series = scripted_series(page)
+    if series is not None:
+        ep, tag = next_episode(series, mine, now.astimezone(ZoneInfo(page["timezone"])))
+        if ep is None:
+            log(f"[{page['key']}] {label}: scripted series '{series['name']}' not started or finished; nothing posted")
+            return
+        return process_scripted(page, cfg, ws, label, series, ep, tag, preview, page_id, token)
     if not preview and not yt_only and not force:
         try:  # a hook-test variant waiting for this slot is posted instead of a new Reel (no extra Gemini cost)
             if post_hook_variant(page, cfg, ws, mine, label, now, page_id, token):
@@ -949,6 +991,47 @@ def process(page, cfg, ws, rows, now, force=False, preview=False):
         post_id, note = "", str(exc)[:400]
         log(f"[{page['key']}] {label}: image post FAILED: {exc}")
         label += " (failed)"  # so the next hourly run in the same window tries again
+    ws.append_row([page["key"], label, utcnow().isoformat(timespec="seconds"), card.get("type", ""),
+                   clean(card.get("topic", "")), clean(card["headline"]), post_id, note],
+                  value_input_option="RAW")
+
+
+def process_scripted(page, cfg, ws, label, series, ep, tag, preview=False, page_id="", token=""):
+    """Posts one pre-written episode as an explainer Reel. Never falls back to a photo card: on a render or QA
+    error the slot is marked failed and retried in the next run; a fact-check hold skips the day (logged)."""
+    card = scripted_card(page, series, ep)
+    out = Path(f"preview_{page['key']}.png") if preview else Path(f"/tmp/card_{page['key']}.png")
+    render_card(page, card, out, photo=None)
+    mp4 = Path(f"preview_{page['key']}.mp4") if preview else Path(f"/tmp/reel_{page['key']}.mp4")
+    post_id, note = "", f"ep:{tag} {ep['n']}; series:{card['_series']}; "
+    try:
+        import explainer
+        _, msg, ids = explainer.make(page, card, mp4)
+        rnote = "explainer " + " ".join(ids)
+        msg = f"{card['_series']}: {msg}"
+        if preview:
+            from common import drive_service, google_creds, render_folder_id, upload_render
+            drive = drive_service(google_creds())
+            _, link = upload_render(drive, mp4, f"preview_{page['key']}_ep{ep['n']}_{utcnow():%Y%m%d_%H%M}.mp4",
+                                    render_folder_id(drive))
+            log(f"[{page['key']}] preview episode {ep['n']}: {link}\ncaption: {msg}")
+            return
+        from autopost import publish_reel
+        vid, state = publish_reel(page_id, token, mp4, msg, cfg["graph_api_version"])
+        post_id = vid
+        note += f"text scripted; reel-only {state} ({rnote})"
+        note += save_published(page, mp4, card, msg, vid, rnote)
+        log(f"[{page['key']}] {label}: posted episode {ep['n']} reel {vid} ({state}) '{ep['hook']}'")
+    except Exception as exc:
+        if "fact-check" in str(exc):
+            note += f"HOLD (not posted, episode waits for a fix): {str(exc)[:300]}"
+            log(f"[{page['key']}] {label}: episode {ep['n']} held by fact-check: {exc}")
+        else:
+            note += f"FAILED {str(exc)[:300]}"
+            log(f"[{page['key']}] {label}: episode {ep['n']} FAILED: {exc}")
+            label += " (failed)"  # retried in the next run of the same window
+        if preview:
+            raise
     ws.append_row([page["key"], label, utcnow().isoformat(timespec="seconds"), card.get("type", ""),
                    clean(card.get("topic", "")), clean(card["headline"]), post_id, note],
                   value_input_option="RAW")

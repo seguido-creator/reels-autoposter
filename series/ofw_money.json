@@ -1,0 +1,821 @@
+{
+ "name": "OFW Money",
+ "page": "FIN",
+ "start_date": "2026-12-27",
+ "episodes": [
+  {
+   "n": 1,
+   "hook": "Ubos Agad ang Sweldo Mo?",
+   "headline": "Pay yourself first: ang unang oras ng sweldo mo",
+   "topic": "OFW Money: Pay yourself first: ang unang oras ng sweldo mo",
+   "scenes": [
+    {
+     "vo": "Kabayan, sweldo day pa lang, ubos na agad? Baka kasi ikaw ang huling binabayaran mo.",
+     "key": "huling",
+     "search": "",
+     "card": {
+      "title": "Ikaw ang huling nababayaran?",
+      "stat": "",
+      "icon": "warn",
+      "points": [
+       "Bills",
+       "Padala",
+       "Utang"
+      ]
+     }
+    },
+    {
+     "vo": "Sabi ni David Bach sa The Automatic Millionaire: pay yourself first. Bago ang bills at padala, itabi mo muna ang para sa sarili mo.",
+     "key": "first",
+     "search": "",
+     "card": {
+      "title": "Pay yourself first",
+      "stat": "",
+      "icon": "piggy",
+      "points": [
+       "Ikaw muna",
+       "Bago ang bills"
+      ]
+     }
+    },
+    {
+     "vo": "Gaano kalaki? Ang kita mo sa unang isang oras ng trabaho bawat araw. Sa walong oras na shift, mga 12.5 percent yan.",
+     "key": "12.5",
+     "search": "",
+     "card": {
+      "title": "Unang oras ng sweldo",
+      "stat": "12.5%",
+      "icon": "clock",
+      "points": [
+       "8 oras na shift"
+      ]
+     }
+    },
+    {
+     "vo": "Halimbawa, sweldo mong 4,000 dirhams. Ang 12.5 percent ay 500 dirhams, mga 8,700 pesos kada buwan.",
+     "key": "500",
+     "search": "",
+     "card": {
+      "title": "4,000 dirhams na sweldo",
+      "stat": "500",
+      "icon": "dollar",
+      "points": [
+       "Mga ₱8,700 kada buwan"
+      ]
+     }
+    },
+    {
+     "vo": "Hindi pa kaya? Simulan sa mas maliit, tapos dagdagan. Magkano ang kaya mong itabi muna?",
+     "key": "maliit",
+     "search": "",
+     "card": {
+      "title": "Simulan sa kaya mo",
+      "stat": "",
+      "icon": "check",
+      "points": [
+       "Tapos dagdagan"
+      ]
+     }
+    }
+   ],
+   "caption": "Bago ang bills, bago ang padala: ikaw muna. Ang unang oras ng kita mo bawat araw, para sa future mo.\nMagkano ang kaya mong itabi muna ngayong buwan?\nHango sa mga ideya ni David Bach sa \"The Automatic Millionaire\". Pangkalahatang kaalaman lang, hindi personal na payo.",
+   "hashtags": [
+    "#OFWMoney",
+    "#PeraDecoded",
+    "#IponTips",
+    "#OFWLife",
+    "#PersonalFinancePH"
+   ]
+  },
+  {
+   "n": 2,
+   "hook": "Hindi Disiplina ang Sikreto",
+   "headline": "Gawin mong automatic ang ipon",
+   "topic": "OFW Money: Gawin mong automatic ang ipon",
+   "scenes": [
+    {
+     "vo": "Ilang beses ka nang nangakong mag-iipon, pero laging may biglang gastos?",
+     "key": "gastos",
+     "search": "",
+     "card": {
+      "title": "Laging may biglang gastos?",
+      "stat": "",
+      "icon": "warn",
+      "points": [
+       "Pangako lang"
+      ]
+     }
+    },
+    {
+     "vo": "Ayon kay David Bach, huwag umasa sa disiplina. Gawin mong automatic.",
+     "key": "automatic",
+     "search": "",
+     "card": {
+      "title": "Gawin mong automatic",
+      "stat": "",
+      "icon": "check",
+      "points": [
+       "Hindi disiplina"
+      ]
+     }
+    },
+    {
+     "vo": "Sa mismong araw ng sweldo, mag-set ng automatic transfer papunta sa hiwalay na savings account. Kung walang ganyang feature ang bank mo, i-transfer agad pagpasok ng sweldo.",
+     "key": "transfer",
+     "search": "",
+     "card": {
+      "title": "Auto-transfer sa payday",
+      "stat": "",
+      "icon": "bank",
+      "points": [
+       "Hiwalay na account",
+       "Bago gumastos"
+      ]
+     }
+    },
+    {
+     "vo": "Bakit gumagana? Hindi ka na magdedesisyon bawat buwan. Sabi niya, after three months, masasanay ka na at hindi mo na mamimiss.",
+     "key": "three",
+     "search": "",
+     "card": {
+      "title": "Wala nang desisyon",
+      "stat": "",
+      "icon": "calendar",
+      "points": [
+       "After three months"
+      ]
+     }
+    },
+    {
+     "vo": "Kailan ang unang sweldo mo sa Enero? Doon ka magsimula.",
+     "key": "Enero",
+     "search": "",
+     "card": {
+      "title": "Simula: unang sweldo",
+      "stat": "",
+      "icon": "calendar",
+      "points": [
+       "Ngayong Enero"
+      ]
+     }
+    }
+   ],
+   "caption": "Ang ipon na umaasa sa natira, madalas walang natitira. I-set mo nang automatic sa araw ng sweldo.\nKailan ang payday mo sa Enero?\nHango sa mga ideya ni David Bach sa \"The Automatic Millionaire\". Pangkalahatang kaalaman lang, hindi personal na payo.",
+   "hashtags": [
+    "#OFWMoney",
+    "#PeraDecoded",
+    "#IponTips",
+    "#OFWLife",
+    "#PersonalFinancePH"
+   ]
+  },
+  {
+   "n": 3,
+   "hook": "Saan Napupunta ang Sweldo Mo?",
+   "headline": "7-day spending check",
+   "topic": "OFW Money: 7-day spending check",
+   "scenes": [
+    {
+     "vo": "Alam mo ba talaga kung saan napupunta ang sweldo mo? Karamihan sa atin, hula lang.",
+     "key": "hula",
+     "search": "",
+     "card": {
+      "title": "Saan napupunta ang pera?",
+      "stat": "",
+      "icon": "search",
+      "points": [
+       "Hula lang?"
+      ]
+     }
+    },
+    {
+     "vo": "Subukan ito: sa loob ng 7 araw, isulat mo ang bawat gastos. Kahit 2 dirhams na tubig, kahit load.",
+     "key": "isulat",
+     "search": "",
+     "card": {
+      "title": "7 araw, isulat lahat",
+      "stat": "7 araw",
+      "icon": "doc",
+      "points": [
+       "Kahit tubig",
+       "Kahit load"
+      ]
+     }
+    },
+    {
+     "vo": "Sa notes ng phone o sa maliit na notebook. Huwag mo munang baguhin ang gastos mo, isulat lang nang tapat.",
+     "key": "tapat",
+     "search": "",
+     "card": {
+      "title": "Isulat lang nang tapat",
+      "stat": "",
+      "icon": "phone",
+      "points": [
+       "Notes o notebook"
+      ]
+     }
+    },
+    {
+     "vo": "Sa ikapitong araw, i-total mo at bilugan ang maliliit na gastos na paulit-ulit. Doon madalas nagtatago ang ipon mo.",
+     "key": "paulit-ulit",
+     "search": "",
+     "card": {
+      "title": "Bilugan ang paulit-ulit",
+      "stat": "",
+      "icon": "check",
+      "points": [
+       "I-total sa ika-7 araw"
+      ]
+     }
+    },
+    {
+     "vo": "Ang maliliit na gastos na yan, tinatawag ni David Bach na Latte Factor. Ano kaya ang lalabas sa listahan mo?",
+     "key": "Latte",
+     "search": "",
+     "card": {
+      "title": "Ang Latte Factor mo",
+      "stat": "",
+      "icon": "search",
+      "points": []
+     }
+    }
+   ],
+   "caption": "7 araw, isulat ang bawat gastos, kahit maliit. Hindi para husgahan ang sarili, para makita ang totoo.\nSasali ka ba sa 7-day check simula bukas?\nHango sa mga ideya ni David Bach sa \"The Automatic Millionaire\". Pangkalahatang kaalaman lang, hindi personal na payo.",
+   "hashtags": [
+    "#OFWMoney",
+    "#PeraDecoded",
+    "#IponTips",
+    "#OFWLife",
+    "#PersonalFinancePH"
+   ]
+  },
+  {
+   "n": 4,
+   "hook": "15 Dirhams Lang Naman Daw",
+   "headline": "Latte Factor: ang maliliit na gastos",
+   "topic": "OFW Money: Latte Factor: ang maliliit na gastos",
+   "scenes": [
+    {
+     "vo": "Kape sa umaga, softdrinks sa break, delivery sa gabi. 15 dirhams lang naman daw sa isang araw.",
+     "key": "15",
+     "search": "",
+     "card": {
+      "title": "15 dirhams lang naman",
+      "stat": "15",
+      "icon": "store",
+      "points": [
+       "Kape",
+       "Softdrinks",
+       "Delivery"
+      ]
+     }
+    },
+    {
+     "vo": "Pero 15 dirhams kada araw, sa isang taon, 5,475 dirhams yan.",
+     "key": "5,475",
+     "search": "",
+     "card": {
+      "title": "Sa isang taon",
+      "stat": "5,475",
+      "icon": "calendar",
+      "points": [
+       "15 x 365 araw"
+      ]
+     }
+    },
+    {
+     "vo": "Sa palitan ngayon, mahigit 95,000 pesos.",
+     "key": "95,000",
+     "search": "",
+     "card": {
+      "title": "Mahigit ₱95,000",
+      "stat": "95,000",
+      "icon": "dollar",
+      "points": []
+     }
+    },
+    {
+     "vo": "Yan ang Latte Factor ni David Bach: maliliit na gastos na hindi natin napapansin, pero malaki pag pinagsama.",
+     "key": "Latte",
+     "search": "",
+     "card": {
+      "title": "Ang Latte Factor",
+      "stat": "",
+      "icon": "chart",
+      "points": [
+       "Maliit araw-araw",
+       "Malaki pag pinagsama"
+      ]
+     }
+    },
+    {
+     "vo": "Hindi ibig sabihin bawal ka nang magkape. Pumili lang ng isa o dalawang gastos na kaya mong bawasan. Alin ang sa'yo?",
+     "key": "bawasan",
+     "search": "",
+     "card": {
+      "title": "Pumili ng isa o dalawa",
+      "stat": "",
+      "icon": "check",
+      "points": [
+       "Hindi bawal magkape"
+      ]
+     }
+    }
+   ],
+   "caption": "Hindi kailangang bawal lahat. Pumili lang ng isa o dalawang maliit na gastos na kaya mong bawasan.\nAno ang \"latte\" mo?\nHango sa mga ideya ni David Bach sa \"The Automatic Millionaire\". Pangkalahatang kaalaman lang, hindi personal na payo.",
+   "hashtags": [
+    "#OFWMoney",
+    "#PeraDecoded",
+    "#IponTips",
+    "#OFWLife",
+    "#PersonalFinancePH"
+   ]
+  },
+  {
+   "n": 5,
+   "hook": "100 Dirhams a Day, Isang Taon?",
+   "headline": "100 dirhams a day sa isang taon",
+   "topic": "OFW Money: 100 dirhams a day sa isang taon",
+   "scenes": [
+    {
+     "vo": "Kung makakaipon ka ng 100 dirhams bawat araw, magkano yan sa isang taon? Hulaan mo muna.",
+     "key": "100",
+     "search": "",
+     "card": {
+      "title": "100 dirhams bawat araw",
+      "stat": "100",
+      "icon": "piggy",
+      "points": [
+       "Hulaan mo muna"
+      ]
+     }
+    },
+    {
+     "vo": "100 dirhams times 365 days: 36,500 dirhams.",
+     "key": "36,500",
+     "search": "",
+     "card": {
+      "title": "100 x 365 araw",
+      "stat": "36,500",
+      "icon": "calendar",
+      "points": []
+     }
+    },
+    {
+     "vo": "Sa palitan ngayon na mga 17.45 pesos kada dirham, halos 637,000 pesos yan.",
+     "key": "637,000",
+     "search": "",
+     "card": {
+      "title": "Halos ₱637,000",
+      "stat": "637,000",
+      "icon": "dollar",
+      "points": [
+       "Mga ₱17.45 kada dirham"
+      ]
+     }
+    },
+    {
+     "vo": "Malaki pa ang 100 dirhams para sa karamihan, kaya huwag kang ma-pressure. Ang punto: ang maliit na halaga araw-araw, lumalaki sa loob ng isang taon.",
+     "key": "punto",
+     "search": "",
+     "card": {
+      "title": "Ang punto",
+      "stat": "",
+      "icon": "chart",
+      "points": [
+       "Maliit araw-araw",
+       "Malaki sa isang taon"
+      ]
+     }
+    },
+    {
+     "vo": "Kahit 10 dirhams lang araw-araw, 3,650 dirhams na sa isang taon. Ilan ang kaya mo araw-araw?",
+     "key": "3,650",
+     "search": "",
+     "card": {
+      "title": "Kahit 10 dirhams lang",
+      "stat": "3,650",
+      "icon": "check",
+      "points": [
+       "Sa isang taon"
+      ]
+     }
+    }
+   ],
+   "caption": "Hindi kailangang 100 dirhams agad. Ang mahalaga, araw-araw at tuloy-tuloy.\nIlang dirhams ang kaya mong itabi araw-araw sa 2027?\nPalitan: 1 AED = mga ₱17.45, 1 USD = mga ₱64.1 (mid-market, 26 Dec 2026).\nHango sa mga ideya ni David Bach sa \"The Automatic Millionaire\". Pangkalahatang kaalaman lang, hindi personal na payo.",
+   "hashtags": [
+    "#OFWMoney",
+    "#PeraDecoded",
+    "#IponTips",
+    "#OFWLife",
+    "#PersonalFinancePH"
+   ]
+  },
+  {
+   "n": 6,
+   "hook": "100 Araw, 640 Pesos Kada Araw",
+   "headline": "100-day ₱640 challenge",
+   "topic": "OFW Money: 100-day ₱640 challenge",
+   "scenes": [
+    {
+     "vo": "May challenge ako sa'yo, kabayan: 100 araw, 640 pesos kada araw.",
+     "key": "challenge",
+     "search": "",
+     "card": {
+      "title": "100-day challenge",
+      "stat": "640",
+      "icon": "calendar",
+      "points": [
+       "100 araw"
+      ]
+     }
+    },
+    {
+     "vo": "Ang 640 pesos ay mga 36.70 dirhams, o halos 10 US dollars sa palitan ngayon.",
+     "key": "dollars",
+     "search": "",
+     "card": {
+      "title": "₱640 kada araw",
+      "stat": "36.70",
+      "icon": "dollar",
+      "points": [
+       "Halos 10 US dollars"
+      ]
+     }
+    },
+    {
+     "vo": "Pagkatapos ng 100 araw: 64,000 pesos. Walang investment, walang pangakong kita, purong ipon lang.",
+     "key": "64,000",
+     "search": "",
+     "card": {
+      "title": "Pagkatapos ng 100 araw",
+      "stat": "64,000",
+      "icon": "piggy",
+      "points": [
+       "Purong ipon lang"
+      ]
+     }
+    },
+    {
+     "vo": "Paano? I-transfer ang 640 pesos tuwing umaga, o itabi ang 4,480 pesos bawat linggo.",
+     "key": "4,480",
+     "search": "",
+     "card": {
+      "title": "Araw-araw o lingguhan",
+      "stat": "4,480",
+      "icon": "bank",
+      "points": [
+       "Kada linggo"
+      ]
+     }
+    },
+    {
+     "vo": "Markahan ang bawat araw sa calendar. Kung may araw na nalaktawan, tuloy lang bukas. Sasali ka ba?",
+     "key": "calendar",
+     "search": "",
+     "card": {
+      "title": "Markahan bawat araw",
+      "stat": "",
+      "icon": "check",
+      "points": [
+       "Tuloy lang bukas"
+      ]
+     }
+    }
+   ],
+   "caption": "100 araw x ₱640 = ₱64,000. Walang investment, walang pangakong kita, ipon lang na tuloy-tuloy.\nSino ang sasali simula January 1?\nPalitan: 1 AED = mga ₱17.45, 1 USD = mga ₱64.1 (mid-market, 26 Dec 2026).\nHango sa mga ideya ni David Bach sa \"The Automatic Millionaire\". Pangkalahatang kaalaman lang, hindi personal na payo.",
+   "hashtags": [
+    "#OFWMoney",
+    "#PeraDecoded",
+    "#IponTips",
+    "#OFWLife",
+    "#PersonalFinancePH"
+   ]
+  },
+  {
+   "n": 7,
+   "hook": "Bago Mag-invest, Ito Muna",
+   "headline": "Emergency fund muna bago investment",
+   "topic": "OFW Money: Emergency fund muna bago investment",
+   "scenes": [
+    {
+     "vo": "Ang daming nag-aalok sa'yo ng investment. Pero may emergency fund ka na ba?",
+     "key": "emergency",
+     "search": "",
+     "card": {
+      "title": "May emergency fund ka na?",
+      "stat": "",
+      "icon": "shield",
+      "points": [
+       "Bago ang investment"
+      ]
+     }
+    },
+    {
+     "vo": "Ayon kay David Bach, kailangan mo ng cash cushion para sa mga bagay na hindi mo kontrolado.",
+     "key": "cushion",
+     "search": "",
+     "card": {
+      "title": "Cash cushion",
+      "stat": "",
+      "icon": "shield",
+      "points": [
+       "Hindi kontrolado"
+      ]
+     }
+    },
+    {
+     "vo": "Halimbawa: na-ospital ka, may namatay sa pamilya, o nawalan ka ng trabaho.",
+     "key": "ospital",
+     "search": "",
+     "card": {
+      "title": "Totoong emergency",
+      "stat": "",
+      "icon": "hospital",
+      "points": [
+       "Ospital",
+       "Namatay sa pamilya",
+       "Nawalan ng trabaho"
+      ]
+     }
+    },
+    {
+     "vo": "Para sa ating mga OFW, mas mabigat ito. Kapag nawala ang trabaho, kadalasan apektado rin ang visa at tirahan.",
+     "key": "visa",
+     "search": "",
+     "card": {
+      "title": "Mas mabigat sa OFW",
+      "stat": "",
+      "icon": "id",
+      "points": [
+       "Visa",
+       "Tirahan"
+      ]
+     }
+    },
+    {
+     "vo": "Kaya unahin muna ang emergency fund. Sa susunod: magkano ba talaga ang kailangan mo?",
+     "key": "unahin",
+     "search": "",
+     "card": {
+      "title": "Emergency fund muna",
+      "stat": "",
+      "icon": "check",
+      "points": [
+       "Sunod: magkano?"
+      ]
+     }
+    }
+   ],
+   "caption": "Bago ang kahit anong investment, siguraduhin munang may sasalo sa'yo kapag may biglang problema.\nMay emergency fund ka na ba, o nagsisimula pa lang?\nHango sa mga ideya ni David Bach sa \"The Automatic Millionaire\". Pangkalahatang kaalaman lang, hindi personal na payo.",
+   "hashtags": [
+    "#OFWMoney",
+    "#PeraDecoded",
+    "#IponTips",
+    "#OFWLife",
+    "#PersonalFinancePH"
+   ]
+  },
+  {
+   "n": 8,
+   "hook": "Magkano Dapat ang Emergency Fund?",
+   "headline": "Emergency fund: at least 3 months",
+   "topic": "OFW Money: Emergency fund: at least 3 months",
+   "scenes": [
+    {
+     "vo": "Magkano ba dapat ang emergency fund mo?",
+     "key": "emergency",
+     "search": "",
+     "card": {
+      "title": "Magkano ang target?",
+      "stat": "",
+      "icon": "search",
+      "points": []
+     }
+    },
+    {
+     "vo": "Ang payo ni David Bach: at least three months ng gastos mo.",
+     "key": "three",
+     "search": "",
+     "card": {
+      "title": "At least 3 months",
+      "stat": "",
+      "icon": "calendar",
+      "points": [
+       "Ng gastos mo"
+      ]
+     }
+    },
+    {
+     "vo": "Ganito: i-total ang gastos mo sa isang buwan, tapos i-times three. Isama ang upa, pagkain, load, pamasahe at regular na padala.",
+     "key": "times",
+     "search": "",
+     "card": {
+      "title": "Buwanang gastos x 3",
+      "stat": "",
+      "icon": "doc",
+      "points": [
+       "Upa, pagkain, load",
+       "Pamasahe, padala"
+      ]
+     }
+    },
+    {
+     "vo": "Halimbawa, kung 2,000 dirhams ang gastos mo kada buwan, ang target mo ay 6,000 dirhams, mga 104,700 pesos.",
+     "key": "6,000",
+     "search": "",
+     "card": {
+      "title": "Target: 6,000 dirhams",
+      "stat": "6,000",
+      "icon": "piggy",
+      "points": [
+       "Mga ₱104,700"
+      ]
+     }
+    },
+    {
+     "vo": "Simula lang ang tatlong buwan. Kung kaya mo, mas mataas, mas panatag. Ano ang target mo?",
+     "key": "panatag",
+     "search": "",
+     "card": {
+      "title": "Simula lang yan",
+      "stat": "",
+      "icon": "check",
+      "points": [
+       "Mas mataas, mas panatag"
+      ]
+     }
+    }
+   ],
+   "caption": "Buwanang gastos x 3 = target mo. Simula pa lang yan; kung kaya, mas mataas.\nMagkano ang lumabas na target mo?\nPalitan: 1 AED = mga ₱17.45, 1 USD = mga ₱64.1 (mid-market, 26 Dec 2026).\nHango sa mga ideya ni David Bach sa \"The Automatic Millionaire\". Pangkalahatang kaalaman lang, hindi personal na payo.",
+   "hashtags": [
+    "#OFWMoney",
+    "#PeraDecoded",
+    "#IponTips",
+    "#OFWLife",
+    "#PersonalFinancePH"
+   ]
+  },
+  {
+   "n": 9,
+   "hook": "Saan Itatago ang Emergency Fund?",
+   "headline": "Saan itatago ang emergency fund",
+   "topic": "OFW Money: Saan itatago ang emergency fund",
+   "scenes": [
+    {
+     "vo": "Nakaipon ka na ng emergency fund. Saan mo naman ito ilalagay?",
+     "key": "ilalagay",
+     "search": "",
+     "card": {
+      "title": "Saan ilalagay?",
+      "stat": "",
+      "icon": "search",
+      "points": []
+     }
+    },
+    {
+     "vo": "Huwag sa wallet, at huwag sa ATM card na lagi mong dala. Masyadong madaling magastos.",
+     "key": "wallet",
+     "search": "",
+     "card": {
+      "title": "Huwag sa wallet",
+      "stat": "",
+      "icon": "warn",
+      "points": [
+       "Huwag sa dalang ATM"
+      ]
+     }
+    },
+    {
+     "vo": "Ilagay sa hiwalay na account na madaling makuha kapag may totoong emergency, pero hindi mo nakikita araw-araw.",
+     "key": "hiwalay",
+     "search": "",
+     "card": {
+      "title": "Hiwalay na account",
+      "stat": "",
+      "icon": "bank",
+      "points": [
+       "Madaling makuha",
+       "Hindi nakikita araw-araw"
+      ]
+     }
+    },
+    {
+     "vo": "At linawin kung ano ang emergency: ospital, nawalan ng trabaho, biglaang uwi dahil may namatay. Hindi emergency ang sale o bagong phone.",
+     "key": "linawin",
+     "search": "",
+     "card": {
+      "title": "Ano ang emergency?",
+      "stat": "",
+      "icon": "hospital",
+      "points": [
+       "Ospital, trabaho, pamilya",
+       "Hindi ang sale"
+      ]
+     }
+    },
+    {
+     "vo": "Kapag nagamit mo, punuin ulit bago ang ibang gastos. Ano ang pinakamahirap para sa'yo dito?",
+     "key": "punuin",
+     "search": "",
+     "card": {
+      "title": "Nagamit? Punuin ulit",
+      "stat": "",
+      "icon": "check",
+      "points": []
+     }
+    }
+   ],
+   "caption": "Hiwalay, madaling makuha, pero hindi nakikita araw-araw. At malinaw kung ano lang ang emergency.\nAno ang pinakamahirap: mag-ipon o hindi galawin?\nHango sa mga ideya ni David Bach sa \"The Automatic Millionaire\". Pangkalahatang kaalaman lang, hindi personal na payo.",
+   "hashtags": [
+    "#OFWMoney",
+    "#PeraDecoded",
+    "#IponTips",
+    "#OFWLife",
+    "#PersonalFinancePH"
+   ]
+  },
+  {
+   "n": 10,
+   "hook": "Maliit ang Sweldo? Ito ang Plano",
+   "headline": "OFW Money plan: 3 hakbang",
+   "topic": "OFW Money: OFW Money plan: 3 hakbang",
+   "scenes": [
+    {
+     "vo": "Maliit ang sweldo kaya hindi makaipon? Ayon kay David Bach, hindi kailangang malaki ang kita para magsimula.",
+     "key": "Maliit",
+     "search": "",
+     "card": {
+      "title": "Maliit ang sweldo?",
+      "stat": "",
+      "icon": "user",
+      "points": [
+       "Pwede pa ring magsimula"
+      ]
+     }
+    },
+    {
+     "vo": "Ang plano, tatlong hakbang. Una: emergency fund, at least three months ng gastos.",
+     "key": "Una",
+     "search": "",
+     "card": {
+      "title": "1. Emergency fund",
+      "stat": "",
+      "icon": "shield",
+      "points": [
+       "At least 3 months"
+      ]
+     }
+    },
+    {
+     "vo": "Pangalawa: pay yourself first, automatic, sa araw mismo ng sweldo. Kahit 5 percent muna, tapos dagdagan hanggang 12.5 percent.",
+     "key": "Pangalawa",
+     "search": "",
+     "card": {
+      "title": "2. Pay yourself first",
+      "stat": "12.5%",
+      "icon": "percent",
+      "points": [
+       "Automatic sa payday",
+       "5% muna"
+      ]
+     }
+    },
+    {
+     "vo": "Pangatlo: bantayan ang Latte Factor, ang maliliit na gastos, at ilipat sa ipon ang matitipid mo.",
+     "key": "Pangatlo",
+     "search": "",
+     "card": {
+      "title": "3. Bantayan ang Latte Factor",
+      "stat": "",
+      "icon": "search",
+      "points": [
+       "Ilipat sa ipon"
+      ]
+     }
+    },
+    {
+     "vo": "Walang shortcut at walang garantisadong kita dito, sistema lang na tuloy-tuloy. Alin ang uunahin mo ngayong Enero?",
+     "key": "sistema",
+     "search": "",
+     "card": {
+      "title": "Sistemang tuloy-tuloy",
+      "stat": "",
+      "icon": "check",
+      "points": [
+       "Walang shortcut"
+      ]
+     }
+    }
+   ],
+   "caption": "Tatlong hakbang: emergency fund, pay yourself first nang automatic, at bantay sa Latte Factor.\nAlin ang uunahin mo ngayong Enero?\nHango sa mga ideya ni David Bach sa \"The Automatic Millionaire\". Pangkalahatang kaalaman lang, hindi personal na payo.",
+   "hashtags": [
+    "#OFWMoney",
+    "#PeraDecoded",
+    "#IponTips",
+    "#OFWLife",
+    "#PersonalFinancePH"
+   ]
+  }
+ ]
+}
