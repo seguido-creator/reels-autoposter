@@ -27,7 +27,7 @@ from common import log, utcnow
 TAB = "HookTests"
 HEADER = ["test_id", "page", "topic", "variant", "style", "hook", "intro_vo", "status", "slot_time",
           "due_after_utc", "posted_at_utc", "fb_post_id", "drive_mp4_id", "secs", "views_24h", "ret_3s",
-          "hold_3s", "checked_at_utc", "winner", "note", "caption"]
+          "hold_3s", "checked_at_utc", "winner", "note", "caption", "ret_5s", "fb_secs"]
 FOLDER = "Reels Autoposter - Hook tests"
 
 # The three styles the owner asked for (Dec 2026). Order of posting rotates from test to test so no style
@@ -289,7 +289,7 @@ def retention_at(graph, seconds, duration):
     if max(v for _, v in pts) > 1.5:
         pts = [(k, v / 100) for k, v in pts]
     last = pts[-1][0]
-    if duration and last >= duration - 1.5 and last <= duration + 3:  # one point per second
+    if duration and abs(last - duration) <= 2:  # one point per second (Facebook Reels, Dec 2026)
         at = seconds
     else:
         at = seconds / max(duration or 30, 0.1) * last
@@ -300,7 +300,7 @@ def retention_at(graph, seconds, duration):
 
 
 def reel_numbers(api, video_id, token):
-    """(views, retention graph dict or None, raw note). Views = blue_reels_play_count (plays, no replays)."""
+    """(views, retention graph dict or None, raw note, Facebook's video length in s). Views = blue_reels_play_count."""
     import requests
     base = f"https://graph.facebook.com/{api}/{video_id}/video_insights"
     views, graph, notes = 0, None, []
@@ -315,6 +315,12 @@ def reel_numbers(api, video_id, token):
                 pass
         else:
             notes.append(f"{metric}: {r.status_code} {r.text[:80]}")
+    try:  # the length Facebook has for the file (our renders end with a short loop tail)
+        lr = requests.get(f"https://graph.facebook.com/{api}/{video_id}", timeout=30,
+                          params={"access_token": token, "fields": "length"})
+        length = float(lr.json().get("length") or 0) if lr.ok else 0.0
+    except Exception:
+        length = 0.0
     r = requests.get(base, params={"access_token": token, "metric": "post_video_retention_graph"}, timeout=30)
     data = (r.json().get("data") if r.ok else None) or []
     if data:
@@ -323,7 +329,7 @@ def reel_numbers(api, video_id, token):
             graph = val
     else:
         notes.append(f"retention: {r.status_code} {r.text[:80]}")
-    return views, graph, "; ".join(notes)
+    return views, graph, "; ".join(notes), length
 
 
 def pick_winner(rows):
@@ -333,7 +339,16 @@ def pick_winner(rows):
         return None, False
     num = lambda v: float(v) if str(v).replace(".", "", 1).isdigit() else None
     use_hold = all(num(r["ret_3s"]) is not None for r in rows)
-    key = (lambda r: num(r["hold_3s"]) or 0) if use_hold else (lambda r: num(r["views_24h"]) or 0)
+    # Facebook's Reels graph reads 100% for the first ~3 s (seen Dec 2026), so when every version keeps 99%+ at
+    # 3 s the 5 s retention breaks the tie
+    use5 = use_hold and all((num(r["ret_3s"]) or 0) >= 0.99 for r in rows) and \
+        all(num(r.get("ret_5s", "")) is not None for r in rows)
+    if use5:
+        key = lambda r: (num(r["views_24h"]) or 0) * (num(r["ret_5s"]) or 0)
+    elif use_hold:
+        key = lambda r: num(r["hold_3s"]) or 0
+    else:
+        key = lambda r: num(r["views_24h"]) or 0
     ranked = sorted(rows, key=key, reverse=True)
     top, second = key(ranked[0]), (key(ranked[1]) if len(ranked) > 1 else 0)
     close = bool(second) and (top - second) / max(top, 1) < 0.10
@@ -360,11 +375,13 @@ def measure(cfg, sheet):
         token = os.environ.get(page["token_env"], "").strip() if page else ""
         if not t or not token or (now - t).total_seconds() < 24 * 3600:
             continue
-        views, graph, note = reel_numbers(cfg["graph_api_version"], r["fb_post_id"], token)
-        secs = float(r["secs"] or 0) or 30
+        views, graph, note, length = reel_numbers(cfg["graph_api_version"], r["fb_post_id"], token)
+        secs = length or float(r["secs"] or 0) or 30
         ret = retention_at(graph, 3, secs) if graph else None
+        ret5 = retention_at(graph, 5, secs) if graph else None
         changes = {"views_24h": views, "ret_3s": "" if ret is None else ret,
                    "hold_3s": "" if ret is None else round(views * ret, 1),
+                   "ret_5s": "" if ret5 is None else ret5, "fb_secs": length or "",
                    "checked_at_utc": now.isoformat(timespec="seconds"), "status": "measured",
                    "note": (note or ("graph " + json.dumps(graph)[:160] if graph else ""))[:300]}
         _set(ws, r, changes)

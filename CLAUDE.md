@@ -37,7 +37,7 @@ Automated faceless Reels for the owner's Facebook Pages, run by GitHub Actions w
    (question, shocking_fact, nobody_tells_you), same clips/scenes 2..n/caption; variant 1 posts in its slot, the
    others post at later slots of the same local time, at least 24 h apart (no new Reel in those slots). analytics.py
    records views (blue_reels_play_count) and 3 s retention (post_video_retention_graph) at 24 h in tab HookTests and
-   marks the winner (views x 3 s retention). Sidecars carry hook_test_id/hook_variant; shorts-crossposter sends
+   marks the winner (views x 3 s retention; views x 5 s retention when all keep 99%+ at 3 s, as Facebook's Reels graph reads 100% for the first ~3 s). Sidecars carry hook_test_id/hook_variant; shorts-crossposter sends
    only the winner on. Two-part series are not hook-tested.
 
 ## Standing rules
