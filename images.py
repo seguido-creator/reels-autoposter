@@ -824,7 +824,10 @@ def process(page, cfg, ws, rows, now, force=False, preview=False):
         label = due[0]
     series = scripted_series(page)
     if series is not None:
-        ep, tag = next_episode(series, mine, now.astimezone(ZoneInfo(page["timezone"])))
+        m = re.search(r"(\d{4}-\d{2}-\d{2}) (\d{2}):(\d{2})", label)  # the slot's own date, not the run time
+        slot_day = (dt.datetime.fromisoformat(f"{m.group(1)}T{m.group(2)}:{m.group(3)}").replace(
+            tzinfo=ZoneInfo(page["timezone"])) if m else now.astimezone(ZoneInfo(page["timezone"])))
+        ep, tag = next_episode(series, mine, slot_day)
         if ep is None:
             log(f"[{page['key']}] {label}: scripted series '{series['name']}' not started or finished; nothing posted")
             return
