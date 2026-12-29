@@ -940,7 +940,8 @@ def process(page, cfg, ws, rows, now, force=False, preview=False):
                 from autopost import publish_reel
                 import hooktest
                 mp4 = Path(f"/tmp/reel_{page['key']}.mp4")
-                testing = hooktest.starts_test(page, label) and not card.get("_part")  # two-part series: no hook test
+                testing = (hooktest.starts_test(page, label) and not card.get("_part")  # two-part series: no hook test
+                           and not hooktest.has_queued(ws.spreadsheet, page))  # one test at a time per page
                 if testing:
                     page = dict(page, _hook_test=True, _hook_first=hooktest.first_style(ws.spreadsheet, page))
                 rmsg, rnote = make_reel(page, card, out, mp4, rows)

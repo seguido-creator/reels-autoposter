@@ -58,6 +58,14 @@ def starts_test(page, label):
     return st["enabled"] and (not st["slots"] or slot_time(label) in st["slots"])
 
 
+def has_queued(sheet, page):
+    """True while a test on this page still has versions waiting: no new test starts until it finishes."""
+    try:
+        return any(r["page"] == page["key"] and r["status"] in ("queued", "posting") for r in _rows(tab(sheet)))
+    except Exception:
+        return True  # unsure: make a fresh Reel without a test rather than overlap tests
+
+
 def enabled(page):
     return settings(page)["enabled"]
 
@@ -221,7 +229,7 @@ def next_due(sheet, page, label, now):
         if last is None:
             continue
         waited = (now - last).total_seconds() / 3600
-        if waited < st["gap_hours"] - 0.25:  # a runner check can land a few minutes early
+        if waited < st["gap_hours"] - 1.0:  # the slot is checked up to ~30 min before its Reel goes out
             continue
         if here and queued[0]["slot_time"] and here != queued[0]["slot_time"] and waited < st["max_wait_hours"]:
             continue
