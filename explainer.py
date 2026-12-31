@@ -1056,7 +1056,7 @@ def make(page, card, out_path, used_ids=()):
             import factcheck
             text = (str(script["hook"]) + "\n" + " ".join(str(s["vo"]) for s in script["scenes"]) + "\n"
                     + str(script.get("caption", "")))
-            ctx = page["image"].get("fact_check_context") or ""
+            ctx = card.get("_fc_context") or page["image"].get("fact_check_context") or ""
             res = factcheck.check(page, (ctx + "\n" if ctx else "") + text,
                                   [str(card.get("topic", "")), str(card.get("headline", ""))])
             if res["verdict"] != "pass":

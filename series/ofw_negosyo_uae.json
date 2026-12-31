@@ -1,0 +1,430 @@
+{
+ "name": "OFW Negosyo UAE",
+ "page": "FIN",
+ "start_date": "2027-01-05",
+ "fact_check_context": "Context for the checker: figures are from Tridge market pages (UAE imports 2023: fresh/dried mango HS 080450 USD 106,031,991; lemons and limes USD 88.99M; sweet potato USD 14.02M; Philippines canned sardine exports to UAE 2024 USD 2,708,164, UAE rank 2 after the US) and UN Comtrade via WITS (UAE coconut imports HS 080110 2023 USD 40,903.51K, 75,847,500 kg). Conversions use 1 USD = AED 3.6725 and about PHP 64.1 (Dec 2026); within 2% is correct. UAE food import steps: trade licence with foodstuff trading activity, customs importer code, ZAD product registration (FIRS in Dubai, ADAFSA in Abu Dhabi), Arabic labels, approved storage; phytosanitary certificate is conditional for fresh produce. Lines saying something is a risk are general cautions, not claims.",
+ "episodes": [
+  {
+   "n": 1,
+   "hook": "106 Million Dollars na Mangga?",
+   "headline": "Mangga: real import numbers ng UAE",
+   "topic": "OFW Negosyo UAE: Mangga: real import numbers ng UAE",
+   "scenes": [
+    {
+     "vo": "106 million US dollars na mangga ang inangkat ng UAE noong 2023, ayon sa Tridge.",
+     "key": "mangga",
+     "search": "",
+     "card": {
+      "title": "Mangga imports ng UAE",
+      "stat": "106",
+      "icon": "chart",
+      "points": [
+       "Source: Tridge, 2023"
+      ]
+     }
+    },
+    {
+     "vo": "Mga 389 million dirhams, o 6.8 billion pesos, kasama na ang sariwa at tuyong mangga.",
+     "key": "389",
+     "search": "",
+     "card": {
+      "title": "Sariwa + tuyo, iisang code",
+      "stat": "389",
+      "icon": "dollar",
+      "points": [
+       "Mga ₱6.8 billion"
+      ]
+     }
+    },
+    {
+     "vo": "Laki yan ng merkado, hindi kita mo. At may malalaking supplier na, gaya ng Pakistan.",
+     "key": "merkado",
+     "search": "",
+     "card": {
+      "title": "Hindi yan kita mo",
+      "stat": "",
+      "icon": "warn",
+      "points": [
+       "Malalaking supplier na",
+       "Gaya ng Pakistan"
+      ]
+     }
+    },
+    {
+     "vo": "Kailangan mo: foodstuff trading license, customs importer code, at ZAD registration na may Arabic label.",
+     "key": "license",
+     "search": "",
+     "card": {
+      "title": "Kailangan bago mag-import",
+      "stat": "",
+      "icon": "doc",
+      "points": [
+       "Foodstuff trading license",
+       "Customs importer code",
+       "ZAD + Arabic label"
+      ]
+     }
+    },
+    {
+     "vo": "Ang risk: presyo, expiry, at kung may bibili talaga. Mag-sample muna. Dried mango din ba ang pasalubong mo?",
+     "key": "risk",
+     "search": "",
+     "card": {
+      "title": "Ang mga risk",
+      "stat": "",
+      "icon": "shield",
+      "points": [
+       "Presyo at expiry",
+       "Mag-sample muna"
+      ]
+     }
+    }
+   ],
+   "caption": "Dried mango, may laban ba sa UAE? Ito ang totoong import numbers, at ang kailangan bago ka magsimula.\nDried mango din ba ang pasalubong mo palagi?\nSource: Tridge (HS 080450, 2023).\nPalitan: 1 USD = mga AED 3.67 = mga ₱64.1 (Dec 2026).\nLaki ng buong merkado ito, hindi pangakong kita. Pangkalahatang kaalaman lang, hindi personal na payo. Magpa-quote at magtanong sa awtoridad bago mag-invest.",
+   "hashtags": [
+    "#OFWNegosyo",
+    "#PeraDecoded",
+    "#OFWLife",
+    "#NegosyoIdeas",
+    "#UAE"
+   ]
+  },
+  {
+   "n": 2,
+   "hook": "Niyog: 40.9 Million Dollars sa UAE",
+   "headline": "Niyog: real import numbers ng UAE",
+   "topic": "OFW Negosyo UAE: Niyog: real import numbers ng UAE",
+   "scenes": [
+    {
+     "vo": "Noong 2023, 40.9 million US dollars na niyog ang inangkat ng UAE, ayon sa UN Comtrade.",
+     "key": "niyog",
+     "search": "",
+     "card": {
+      "title": "Niyog imports ng UAE",
+      "stat": "40.9",
+      "icon": "chart",
+      "points": [
+       "Source: UN Comtrade, 2023"
+      ]
+     }
+    },
+    {
+     "vo": "Mga 150 million dirhams, o 2.6 billion pesos. Halos 76 million kilos ang dumating.",
+     "key": "150",
+     "search": "",
+     "card": {
+      "title": "Mga 76 million kilos",
+      "stat": "150",
+      "icon": "dollar",
+      "points": [
+       "Mga ₱2.6 billion"
+      ]
+     }
+    },
+    {
+     "vo": "Buong merkado yan, hindi kita mo. At iba pa ang bilang ng coconut oil at gata.",
+     "key": "merkado",
+     "search": "",
+     "card": {
+      "title": "Iba-ibang code",
+      "stat": "",
+      "icon": "warn",
+      "points": [
+       "Hindi yan kita mo",
+       "Iba ang coconut oil"
+      ]
+     }
+    },
+    {
+     "vo": "Kailangan mo: foodstuff trading license, customs importer code, at ZAD registration na may Arabic label.",
+     "key": "license",
+     "search": "",
+     "card": {
+      "title": "Kailangan bago mag-import",
+      "stat": "",
+      "icon": "doc",
+      "points": [
+       "Foodstuff trading license",
+       "Customs importer code",
+       "ZAD + Arabic label"
+      ]
+     }
+    },
+    {
+     "vo": "Ang risk: mura kada kilo ang niyog, kaya malaki ang bahagi ng shipping. Aling coconut product ang susubukan mo?",
+     "key": "shipping",
+     "search": "",
+     "card": {
+      "title": "Ang mga risk",
+      "stat": "",
+      "icon": "shield",
+      "points": [
+       "Mura kada kilo",
+       "Malaki ang shipping"
+      ]
+     }
+    }
+   ],
+   "caption": "Niyog, desiccated coconut, gata: malaki ang merkado sa UAE, pero ano ang totoong numbers?\nAling coconut product ang gusto mong subukan?\nSource: UN Comtrade via World Bank WITS (HS 080110, 2023).\nPalitan: 1 USD = mga AED 3.67 = mga ₱64.1 (Dec 2026).\nLaki ng buong merkado ito, hindi pangakong kita. Pangkalahatang kaalaman lang, hindi personal na payo. Magpa-quote at magtanong sa awtoridad bago mag-invest.",
+   "hashtags": [
+    "#OFWNegosyo",
+    "#PeraDecoded",
+    "#OFWLife",
+    "#NegosyoIdeas",
+    "#UAE"
+   ]
+  },
+  {
+   "n": 3,
+   "hook": "Calamansi sa UAE: May Datos Ba?",
+   "headline": "Calamansi: ano ang alam natin",
+   "topic": "OFW Negosyo UAE: Calamansi: ano ang alam natin",
+   "scenes": [
+    {
+     "vo": "Magkano ang calamansi na inangkat ng UAE? Ang totoo, walang hiwalay na bilang ito sa trade data.",
+     "key": "calamansi",
+     "search": "",
+     "card": {
+      "title": "Walang hiwalay na datos",
+      "stat": "",
+      "icon": "search",
+      "points": [
+       "Calamansi: walang sariling bilang"
+      ]
+     }
+    },
+    {
+     "vo": "Ang pinakamalapit: lemon at lime. Noong 2023, 89 million US dollars ang inangkat ng UAE, ayon sa Tridge.",
+     "key": "lime",
+     "search": "",
+     "card": {
+      "title": "Lemon at lime imports",
+      "stat": "89",
+      "icon": "chart",
+      "points": [
+       "Source: Tridge, 2023"
+      ]
+     }
+    },
+    {
+     "vo": "Mga 327 million dirhams, o 5.7 billion pesos. Pero hindi lahat yan calamansi.",
+     "key": "327",
+     "search": "",
+     "card": {
+      "title": "Hindi lahat calamansi",
+      "stat": "327",
+      "icon": "warn",
+      "points": [
+       "Mga ₱5.7 billion"
+      ]
+     }
+    },
+    {
+     "vo": "Kailangan mo: foodstuff trading license, customs importer code, ZAD registration, at karaniwang phytosanitary certificate.",
+     "key": "phytosanitary",
+     "search": "",
+     "card": {
+      "title": "Kailangan bago mag-import",
+      "stat": "",
+      "icon": "doc",
+      "points": [
+       "Foodstuff trading license",
+       "Customs importer code",
+       "Phytosanitary certificate"
+      ]
+     }
+    },
+    {
+     "vo": "Ang risk: mabilis masira ang sariwang calamansi. Iba naman ang rules ng juice. Gaano ka kadalas bumibili nito?",
+     "key": "masira",
+     "search": "",
+     "card": {
+      "title": "Ang mga risk",
+      "stat": "",
+      "icon": "shield",
+      "points": [
+       "Mabilis masira",
+       "Juice: iba ang rules"
+      ]
+     }
+    }
+   ],
+   "caption": "Calamansi sa UAE: walang hiwalay na bilang sa trade data, kaya ito ang pinakamalapit na totoong numero.\nGaano ka kadalas bumibili ng calamansi dito?\nSource: Tridge (lemons and limes, HS 080550, 2023).\nPalitan: 1 USD = mga AED 3.67 = mga ₱64.1 (Dec 2026).\nLaki ng buong merkado ito, hindi pangakong kita. Pangkalahatang kaalaman lang, hindi personal na payo. Magpa-quote at magtanong sa awtoridad bago mag-invest.",
+   "hashtags": [
+    "#OFWNegosyo",
+    "#PeraDecoded",
+    "#OFWLife",
+    "#NegosyoIdeas",
+    "#UAE"
+   ]
+  },
+  {
+   "n": 4,
+   "hook": "Kamote sa UAE: 14.02 Million Dollars",
+   "headline": "Kamote at ube: real import numbers",
+   "topic": "OFW Negosyo UAE: Kamote at ube: real import numbers",
+   "scenes": [
+    {
+     "vo": "Magkano ang kamote na inangkat ng UAE noong 2023? 14.02 million US dollars, ayon sa Tridge.",
+     "key": "kamote",
+     "search": "",
+     "card": {
+      "title": "Kamote imports ng UAE",
+      "stat": "14.02",
+      "icon": "chart",
+      "points": [
+       "Source: Tridge, 2023"
+      ]
+     }
+    },
+    {
+     "vo": "Mga 51 million dirhams, o halos 900 million pesos. Laki yan ng merkado, hindi kita mo.",
+     "key": "51",
+     "search": "",
+     "card": {
+      "title": "Hindi yan kita mo",
+      "stat": "51",
+      "icon": "dollar",
+      "points": [
+       "Halos ₱900 million"
+      ]
+     }
+    },
+    {
+     "vo": "Ang ube? Walang hiwalay na bilang sa trade data, kaya ingat sa nagsasabing sure money ito.",
+     "key": "ube",
+     "search": "",
+     "card": {
+      "title": "Ube: walang sariling datos",
+      "stat": "",
+      "icon": "warn",
+      "points": [
+       "Mag-ingat sa sure money"
+      ]
+     }
+    },
+    {
+     "vo": "Kailangan mo: foodstuff trading license, customs importer code, at ZAD registration na may Arabic label.",
+     "key": "license",
+     "search": "",
+     "card": {
+      "title": "Kailangan bago mag-import",
+      "stat": "",
+      "icon": "doc",
+      "points": [
+       "Foodstuff trading license",
+       "Customs importer code",
+       "ZAD + Arabic label"
+      ]
+     }
+    },
+    {
+     "vo": "Ang risk: mabilis masira at kailangan ng aprubadong storage. Kamote o ube ang uunahin mo?",
+     "key": "storage",
+     "search": "",
+     "card": {
+      "title": "Ang mga risk",
+      "stat": "",
+      "icon": "shield",
+      "points": [
+       "Mabilis masira",
+       "Aprubadong storage"
+      ]
+     }
+    }
+   ],
+   "caption": "Kamote may totoong import numbers sa UAE. Ang ube? Walang hiwalay na datos, kaya ingat sa mga nangangako.\nKamote o ube ang uunahin mo?\nSource: Tridge (sweet potato, HS 071420, 2023).\nPalitan: 1 USD = mga AED 3.67 = mga ₱64.1 (Dec 2026).\nLaki ng buong merkado ito, hindi pangakong kita. Pangkalahatang kaalaman lang, hindi personal na payo. Magpa-quote at magtanong sa awtoridad bago mag-invest.",
+   "hashtags": [
+    "#OFWNegosyo",
+    "#PeraDecoded",
+    "#OFWLife",
+    "#NegosyoIdeas",
+    "#UAE"
+   ]
+  },
+  {
+   "n": 5,
+   "hook": "Sardinas Natin sa UAE: $2.7M",
+   "headline": "Sardinas: real export numbers papuntang UAE",
+   "topic": "OFW Negosyo UAE: Sardinas: real export numbers papuntang UAE",
+   "scenes": [
+    {
+     "vo": "Noong 2024, 2.7 million US dollars na sardinas natin ang napunta sa UAE, ayon sa Tridge.",
+     "key": "sardinas",
+     "search": "",
+     "card": {
+      "title": "Sardinas papuntang UAE",
+      "stat": "2.7",
+      "icon": "chart",
+      "points": [
+       "Source: Tridge, 2024"
+      ]
+     }
+    },
+    {
+     "vo": "UAE ang pangalawang pinakamalaking destinasyon nito, sunod sa Amerika.",
+     "key": "pangalawang",
+     "search": "",
+     "card": {
+      "title": "Number 2 na destinasyon",
+      "stat": "",
+      "icon": "chart",
+      "points": [
+       "Sunod sa Amerika"
+      ]
+     }
+    },
+    {
+     "vo": "Mga 9.9 million dirhams, o 174 million pesos. Pero may kilalang brands na dito.",
+     "key": "brands",
+     "search": "",
+     "card": {
+      "title": "May kilalang brands na",
+      "stat": "9.9",
+      "icon": "warn",
+      "points": [
+       "Mga ₱174 million"
+      ]
+     }
+    },
+    {
+     "vo": "Kailangan mo: foodstuff trading license, customs importer code, at ZAD registration na may Arabic label.",
+     "key": "license",
+     "search": "",
+     "card": {
+      "title": "Kailangan bago mag-import",
+      "stat": "",
+      "icon": "doc",
+      "points": [
+       "Foodstuff trading license",
+       "Customs importer code",
+       "ZAD + Arabic label"
+      ]
+     }
+    },
+    {
+     "vo": "Ang risk: matinding kumpetisyon at mahigpit na labeling. Anong produkto ang i-decode natin next?",
+     "key": "kumpetisyon",
+     "search": "",
+     "card": {
+      "title": "Ang mga risk",
+      "stat": "",
+      "icon": "shield",
+      "points": [
+       "Matinding kumpetisyon",
+       "Mahigpit na labeling"
+      ]
+     }
+    }
+   ],
+   "caption": "Sardinas natin, number 2 na destinasyon ang UAE. Pero ano ang totoong kailangan para makapasok?\nAnong produkto ang gusto mong i-decode next?\nSource: Tridge (Philippine canned sardine exports, HS 160413, 2024).\nPalitan: 1 USD = mga AED 3.67 = mga ₱64.1 (Dec 2026).\nLaki ng buong merkado ito, hindi pangakong kita. Pangkalahatang kaalaman lang, hindi personal na payo. Magpa-quote at magtanong sa awtoridad bago mag-invest.",
+   "hashtags": [
+    "#OFWNegosyo",
+    "#PeraDecoded",
+    "#OFWLife",
+    "#NegosyoIdeas",
+    "#UAE"
+   ]
+  }
+ ]
+}

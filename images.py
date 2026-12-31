@@ -770,13 +770,16 @@ def with_preview_overrides(page):
 
 
 def scripted_series(page):
-    """Pre-written episode series for a page (image.scripted = path to a JSON file, e.g. series/ofw_money.json).
-    While it is set, the page's slots post ONLY these episodes, in order, from start_date; no AI-written Reels."""
-    path = page["image"].get("scripted")
-    if not path:
+    """Pre-written episode series for a page (image.scripted = a JSON path, or a list of paths run one after another).
+    While it is set, the page's slots post ONLY these episodes, in order, from each series' start_date."""
+    paths = page["image"].get("scripted")
+    if not paths:
         return None
-    with open(ROOT / path, encoding="utf-8") as fh:
-        return json.load(fh)
+    out = []
+    for path in ([paths] if isinstance(paths, str) else paths):
+        with open(ROOT / path, encoding="utf-8") as fh:
+            out.append(json.load(fh))
+    return out
 
 
 def next_episode(series, mine, now):
@@ -801,7 +804,8 @@ def scripted_card(page, series, ep):
     return {"type": "tips", "topic": ep["topic"], "headline": ep["hook"], "body": ep["headline"],
             "bullets": [str((s.get("card") or {}).get("title", "")) for s in ep["scenes"][1:4]],
             "caption": ep["caption"], "hashtags": ep["hashtags"], "model": "scripted",
-            "_series": f"{series['name']} Ep {ep['n']}/{n_all}", "_script": script}
+            "_series": f"{series['name']} Ep {ep['n']}/{n_all}", "_script": script,
+            "_fc_context": series.get("fact_check_context", "")}
 
 
 def process(page, cfg, ws, rows, now, force=False, preview=False):
@@ -822,14 +826,18 @@ def process(page, cfg, ws, rows, now, force=False, preview=False):
         if not due:
             return
         label = due[0]
-    series = scripted_series(page)
-    if series is not None:
+    all_series = scripted_series(page)
+    if all_series is not None:
         m = re.search(r"(\d{4}-\d{2}-\d{2}) (\d{2}):(\d{2})", label)  # the slot's own date, not the run time
         slot_day = (dt.datetime.fromisoformat(f"{m.group(1)}T{m.group(2)}:{m.group(3)}").replace(
             tzinfo=ZoneInfo(page["timezone"])) if m else now.astimezone(ZoneInfo(page["timezone"])))
-        ep, tag = next_episode(series, mine, slot_day)
+        ep = None
+        for series in all_series:  # the first series with an episode left; a later one waits for its start_date
+            ep, tag = next_episode(series, mine, slot_day)
+            if ep is not None or (series.get("start_date") and slot_day.date() < dt.date.fromisoformat(series["start_date"])):
+                break
         if ep is None:
-            log(f"[{page['key']}] {label}: scripted series '{series['name']}' not started or finished; nothing posted")
+            log(f"[{page['key']}] {label}: scripted series not started or all finished; nothing posted")
             return
         return process_scripted(page, cfg, ws, label, series, ep, tag, preview, page_id, token)
     if not preview and not yt_only and not force:
