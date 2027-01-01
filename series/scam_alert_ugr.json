@@ -1,0 +1,107 @@
+{
+ "name": "Scam Alert",
+ "tag": "scam_alert_ugr",
+ "caption_prefix": "Scam Alert",
+ "page": "FIN",
+ "start_date": "2027-01-01",
+ "fact_check_context": "Context for the checker: CoinCodex (Dec 2026) says United Gold Reserve has no established connection to Donald Trump or the U.S. government and the name is used by several speculative Solana tokens; ugr.gold shows a countdown to January 3, 2027. Bitrue (14 Dec 2026) lists official website: none found and gold reserve proof: none found. Cointelegraph (Aug 2026) reported that the Solana token Trump Digital GOLD, promoted by the Real Trump Coins brand (which later denied authorizing it), collapsed within hours with market value down about 99%. The Reels claiming a 'final warning before January 3' are described by the owner; the three red flags are general cautions, not claims. The narrator tells viewers not to buy: that is advice, not a factual claim.",
+ "episodes": [
+  {
+   "n": 1,
+   "hook": "Trump Gold Token? Ingat, Kabayan!",
+   "headline": "Ingat sa Trump gold tokens gaya ng UGR",
+   "topic": "Scam alert: Trump gold tokens ($UGR)",
+   "scenes": [
+    {
+     "vo": "Kabayan, may mga Reel na nagsasabing final warning bago January 3, bumili ka na raw ng Trump gold token gaya ng UGR.",
+     "key": "January",
+     "search": "",
+     "card": {
+      "title": "Final warning daw?",
+      "stat": "",
+      "icon": "warn",
+      "points": [
+       "Bago January 3 daw",
+       "UGR, United Gold Reserve"
+      ]
+     }
+    },
+    {
+     "vo": "Ayon sa CoinCodex, walang napatunayang koneksyon ito kay Trump o sa gobyerno ng Amerika.",
+     "key": "CoinCodex",
+     "search": "",
+     "card": {
+      "title": "Walang koneksyon kay Trump",
+      "stat": "",
+      "icon": "search",
+      "points": [
+       "Source: CoinCodex"
+      ]
+     }
+    },
+    {
+     "vo": "Sa Bitrue, walang nakitang official website o patunay ng gold reserve.",
+     "key": "Bitrue",
+     "search": "",
+     "card": {
+      "title": "Walang patunay ng ginto",
+      "stat": "",
+      "icon": "search",
+      "points": [
+       "Source: Bitrue"
+      ]
+     }
+    },
+    {
+     "vo": "At noong August, ang Trump Digital GOLD ay bumagsak nang mga 99 percent sa loob ng ilang oras, ayon sa Cointelegraph.",
+     "key": "99",
+     "search": "",
+     "card": {
+      "title": "Bumagsak sa loob ng oras",
+      "stat": "99%",
+      "icon": "chart",
+      "points": [
+       "Source: Cointelegraph"
+      ]
+     }
+    },
+    {
+     "vo": "Red flags: pekeng deadline, pangalang parang opisyal, at pangakong generational wealth.",
+     "key": "red",
+     "search": "",
+     "card": {
+      "title": "3 red flags",
+      "stat": "",
+      "icon": "warn",
+      "points": [
+       "Pekeng deadline",
+       "Pangalang parang opisyal",
+       "Generational wealth daw"
+      ]
+     }
+    },
+    {
+     "vo": "Huwag bumili. I-share mo ito sa kabayan.",
+     "key": "bumili",
+     "search": "",
+     "card": {
+      "title": "Huwag bumili",
+      "stat": "",
+      "icon": "shield",
+      "points": [
+       "I-share sa kabayan"
+      ]
+     }
+    }
+   ],
+   "caption": "Ingat, kabayan: may mga Reel na nagsasabing \"final warning\" bago January 3 para bumili ng \"Trump gold\" token gaya ng $UGR. Walang napatunayang koneksyon ito kay Trump o sa gobyerno ng Amerika, at walang nakitang patunay ng gold reserve.\nTatlong red flag: pekeng deadline, pangalang parang opisyal, pangakong generational wealth.\nMay nakita ka na bang ganitong Reel? I-share mo ito sa pamilya at kaibigan.\nSources: CoinCodex (United Gold Reserve, Dec 2026), Bitrue (UGR, Dec 2026), Cointelegraph (Trump Digital GOLD, Aug 2026).\nPangkalahatang kaalaman lang, hindi personal na payo.",
+   "hashtags": [
+    "#ScamAlert",
+    "#PeraDecoded",
+    "#OFW",
+    "#CryptoScam",
+    "#IngatKabayan"
+   ]
+  }
+ ]
+}

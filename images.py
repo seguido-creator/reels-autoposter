@@ -785,7 +785,7 @@ def scripted_series(page):
 def next_episode(series, mine, now):
     """The first episode not yet posted (posted = a log row with 'ep:<tag> <n>' and a post id, slot not failed).
     None before start_date or when the series is done."""
-    tag = re.sub(r"[^a-z0-9]+", "_", series["name"].lower()).strip("_")
+    tag = series.get("tag") or re.sub(r"[^a-z0-9]+", "_", series["name"].lower()).strip("_")
     done = set()
     for r in mine:
         m = re.search(rf"ep:{tag} (\d+)", str(r.get("note", "")))
@@ -804,7 +804,7 @@ def scripted_card(page, series, ep):
     return {"type": "tips", "topic": ep["topic"], "headline": ep["hook"], "body": ep["headline"],
             "bullets": [str((s.get("card") or {}).get("title", "")) for s in ep["scenes"][1:4]],
             "caption": ep["caption"], "hashtags": ep["hashtags"], "model": "scripted",
-            "_series": f"{series['name']} Ep {ep['n']}/{n_all}", "_script": script,
+            "_series": series.get("caption_prefix") or f"{series['name']} Ep {ep['n']}/{n_all}", "_script": script,
             "_fc_context": series.get("fact_check_context", "")}
 
 
