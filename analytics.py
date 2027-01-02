@@ -46,8 +46,9 @@ def _get(url, params):
         return {}
 
 
-def post_numbers(api, obj_id, token, is_video):
-    """Best-effort numbers for one post. Metrics Facebook doesn't offer for a post stay 0."""
+def post_numbers(api, obj_id, token, is_video, page_id=""):
+    """Best-effort numbers for one post. Metrics Facebook doesn't offer for a post stay 0.
+    With page_id, comments count only other people's comments (not the Page's own answer replies)."""
     base = f"https://graph.facebook.com/{api}/{obj_id}"
     out = {"plays": 0, "reach": 0, "reactions": 0, "comments": 0, "shares": 0}
     j = _get(base, {"access_token": token,
@@ -55,6 +56,10 @@ def post_numbers(api, obj_id, token, is_video):
     out["reactions"] = int(((j.get("reactions") or {}).get("summary") or {}).get("total_count") or 0)
     out["comments"] = int(((j.get("comments") or {}).get("summary") or {}).get("total_count") or 0)
     out["shares"] = int((j.get("shares") or {}).get("count") or 0)
+    if page_id and out["comments"]:
+        c = _get(base + "/comments", {"access_token": token, "fields": "from{id}", "limit": 100, "filter": "stream"})
+        if c.get("data") is not None:
+            out["comments"] = sum(1 for x in c["data"] if str((x.get("from") or {}).get("id", "")) != str(page_id))
     # Meta retired post_impressions* in 2025; its replacements are post_total_media_view_unique (people
     # reached) and post_media_view (views). Each metric is tried in order until one answers.
     def first(edge, metrics):
@@ -220,7 +225,8 @@ def refresh(cfg, sheet, force=False):
         if not token:
             continue
         is_video = "_" not in pid
-        n = post_numbers(cfg["graph_api_version"], pid, token, is_video)
+        own = os.environ.get(page["page_id_env"], "").strip() if kind.startswith("community") else ""
+        n = post_numbers(cfg["graph_api_version"], pid, token, is_video, own)
         posts.append(dict(n, page=page_key, pid=pid, kind=kind, topic=topic, posted=when, when=_when(when)))
     estimate_follows(posts, snaps)
     new_rows, updates = [], []
@@ -237,6 +243,59 @@ def refresh(cfg, sheet, force=False):
     if new_rows:
         ws.append_rows(new_rows, value_input_option="RAW")
     log(f"analytics: {len(updates)} posts refreshed, {len(new_rows)} new")
+    try:
+        test_summary(cfg, sheet, posts)
+    except Exception as exc:
+        log(f"analytics: text/photo test summary failed: {str(exc)[:160]}")
+
+
+TEST_TAB = "TextPhotoTest"
+TEST_HEADER = ["page", "type", "posts", "avg_views (Reels: plays, posts: people reached)", "avg_reactions",
+               "avg_comments (not the Page's own)", "avg_shares", "avg_est_follows", "views_per_post_vs_reels",
+               "earnings_usd", "period", "updated_utc"]
+
+
+def test_summary(cfg, sheet, posts):
+    """Text+photo test (config community.test): per page, test text posts vs test photo posts vs the same
+    pages' Reels over the same dates (posts at least 24 h old). Earnings stay "not monetized" until a page
+    is in Content Monetization."""
+    t = (cfg.get("community") or {}).get("test") or {}
+    if not t.get("pages"):
+        return
+    start = dt.datetime.fromisoformat(t["start"] + "T00:00:00+00:00") - dt.timedelta(hours=12)
+    end = dt.datetime.fromisoformat(t["end"] + "T23:59:59+00:00") + dt.timedelta(hours=12)
+
+    def kind_of(p):
+        k = p["kind"]
+        if k.startswith("community:test-text"):
+            return "text post"
+        if k == "community:test-photo":
+            return "photo post"
+        if k.endswith(" reel") and not k.startswith("community"):
+            return "Reel"
+        return None
+
+    rows = []
+    for key in t["pages"]:
+        groups = {}
+        for p in posts:
+            if p["page"] == key and p["when"] and start <= p["when"] <= end and kind_of(p):
+                groups.setdefault(kind_of(p), []).append(p)
+        reel_avg = None
+        for typ in ("Reel", "text post", "photo post"):
+            g = groups.get(typ) or []
+            avg = lambda f: round(sum(f(p) for p in g) / len(g), 1) if g else 0
+            views = avg(lambda p: p["plays"] or p["reach"])
+            if typ == "Reel":
+                reel_avg = views
+            ratio = f"{views / reel_avg:.2f}x" if typ != "Reel" and reel_avg else ""
+            rows.append([key, typ, len(g), views, avg(lambda p: p["reactions"]), avg(lambda p: p["comments"]),
+                         avg(lambda p: p["shares"]), avg(lambda p: p["est_follows"]), ratio, "not monetized",
+                         f"{t['start']} to {t['end']}", utcnow().isoformat(timespec="seconds")])
+    ws = _tab(sheet, TEST_TAB, TEST_HEADER)
+    ws.batch_clear(["A2:L100"])
+    ws.update(values=rows, range_name="A2")
+    log(f"analytics: {TEST_TAB} updated ({len(rows)} rows)")
 
 
 def perf_hint(sheet, page_key, n=5):

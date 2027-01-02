@@ -1,0 +1,39 @@
+name: Community post preview
+
+# Writes sample community posts (text, or photo with its image) and fact-checks them. Publishes NOTHING.
+on:
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: "Page keys, space separated"
+        default: "HIST DEM HOME"
+      kinds:
+        description: "Kinds, space separated (story teaser opinion photo)"
+        default: "story photo"
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -q -r requirements.txt pillow
+      - name: Preview
+        run: |
+          mkdir -p out
+          for p in ${{ inputs.pages }}; do for k in ${{ inputs.kinds }}; do
+            python community.py --preview "$p" --kind "$k" --check --save "out/${p}_${k}.jpg" | tee "out/${p}_${k}.json" || true
+          done; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: community-preview
+          path: out/

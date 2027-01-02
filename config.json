@@ -918,7 +918,15 @@
     "trust_days": [
       1,
       15
-    ]
+    ],
+    "test": {
+      "name": "text_photo_test",
+      "note": "Owner 2 Jan 2027: 2-week test, 1 text + 1 real-photo post/day (fact-checked, discussion question, no video cost); compared with Reels in tab TextPhotoTest",
+      "pages": ["HIST", "DEM", "HOME"],
+      "start": "2027-01-03",
+      "end": "2027-01-16",
+      "photo_slots": {"HIST": "09:30", "DEM": "11:30", "HOME": "16:00"}
+    }
   },
   "signals": {
     "enabled": true,
