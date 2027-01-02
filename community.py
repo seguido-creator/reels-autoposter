@@ -33,7 +33,7 @@ from common import load_config, log, utcnow
 LOG_TAB = "Community"
 LOG_HEADER = ["page", "slot", "posted_at_utc", "kind", "topic", "text", "fb_post_id", "answer", "note"]
 ROTATION = ["teaser", "opinion", "guess", "story", "teaser", "guess", "opinion"]
-TEST_TEXT_KINDS = ["story", "teaser", "opinion"]
+TEST_TEXT_KINDS = ["fact", "teaser", "opinion"]
 
 PROMPT = """You are the admin of the Facebook Page "{brand}" and you write its daily COMMUNITY post:
 a short, personal, plain-text post like a friendly creator talking to followers, not an ad.
@@ -80,7 +80,11 @@ KIND_RULES = {
               "scene, or for history a real historic place, artifact, painting or old photograph). Write 2-3 short "
               "lines: one true, specific story or surprising fact about what the photo shows, then ONE genuine open "
               "question people can answer from their own experience or opinion (not a quiz with one right answer, "
-              "not yes/no). Max 55 words. Pick something a photo can clearly show."),
+              "not yes/no). Max 55 words. Pick something a photo can clearly show. Do NOT invent personal anecdotes "
+              "or things 'I' or 'we' did; state the fact plainly, then ask."),
+    "fact": ("ONE true, specific, useful or surprising fact from the niche, said plainly in 1-2 short lines, then ONE "
+             "genuine open question people can answer from their own experience or opinion (not a quiz, not yes/no). "
+             "Do NOT invent personal anecdotes or things 'I' or 'we' did."),
     "trust": ("A short, warm scam-safety reminder: this Page will NEVER message anyone asking for money, "
               "investments, 'fees', passwords or OTP codes, and never sells courses in DMs. Tell followers "
               "to report and block anyone pretending to be the Page. End with one helpful line."),
@@ -183,13 +187,15 @@ def real_photo(page, post, used):
             img.save(buf, "JPEG", quality=90)
             who = f" ({hit['credit']})" if hit.get("credit") else ""
             return buf.getvalue(), hit["id"], f"Image: Wikimedia Commons, public domain{who}"
+        log(f"[{page['key']}] no public-domain Commons image for '{post['commons']}', trying stock photos")
     import images
     q = post.get("photo_search") or post.get("photo_subject")
     if not q:
         return None, None, None
-    for _ in range(2):
+    for _ in range(3):
         img, credit, pid = images.stock_photo(page, {"photo_search": q}, used)
         if img is None:
+            log(f"[{page['key']}] no stock photo for '{q}'")
             return None, None, None
         used.add(pid)
         buf = io.BytesIO()
@@ -201,6 +207,12 @@ def real_photo(page, post, used):
 
 
 def _subject_ok(jpeg, subject):
+    ok = _subject_check(jpeg, subject)
+    log(f"photo check '{subject}': {'yes' if ok else 'no'}")
+    return ok
+
+
+def _subject_check(jpeg, subject):
     import transform
     from google.genai import types
     try:
@@ -209,7 +221,8 @@ def _subject_ok(jpeg, subject):
             f"Is a {subject} clearly the main subject of this photo? Answer only YES or NO."],
             types.GenerateContentConfig(temperature=0))
         return "YES" in (resp.text or "").upper()
-    except Exception:
+    except Exception as exc:
+        log(f"photo check failed: {str(exc)[:160]}")
         return False
 
 
